@@ -77,6 +77,14 @@
 
     td.num, th.num { text-align: right; }
 
+    /* CP 值分級徽章 */
+    .cp-badge { display: inline-block; font-weight: 700; padding: 0.1rem 0.5rem; border-radius: 3px; font-size: 0.78rem; color: #fff; margin-right: 0.3rem; }
+    .cp-S { background: #16a34a; }
+    .cp-A { background: #22c55e; }
+    .cp-B { background: #0284c7; }
+    .cp-C { background: #d97706; }
+    .cp-D { background: #dc2626; }
+
     /* ─── 分頁切換 ─── */
     .tab-nav {
       display: flex;
@@ -140,6 +148,8 @@
     .plan-item-card.good.checked { border-color: var(--success); background: rgba(22,163,74,0.08); }
     .plan-item-card.bad.checked { border-color: var(--danger); background: rgba(220,38,38,0.08); }
     .plan-item-check { width: 1.1rem; height: 1.1rem; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+    .plan-item-icon { width: 40px; height: 40px; object-fit: cover; border-radius: 4px; flex-shrink: 0; background: rgba(0,0,0,0.05); }
+    .plan-item-icon-placeholder { width: 40px; height: 40px; border-radius: 4px; background: var(--bg-secondary); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; color: var(--text-muted); }
     .plan-item-body { flex: 1; min-width: 0; }
     .plan-item-name { font-size: 0.92rem; color: var(--text-primary); font-weight: 500; line-height: 1.25; }
     .plan-item-meta { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.15rem; }
@@ -187,7 +197,7 @@
     .plan-pack-table th { background: var(--bg-secondary); color: var(--accent); font-weight: 600; }
     .plan-pack-table .num { text-align: right; }
     .plan-pack-table tr.total-row td { background: var(--bg-secondary); font-weight: 700; }
-    .plan-pack-table .blessing-row { background: rgba(168,85,247,0.08); }
+    .plan-pack-table .pass-row { background: rgba(168,85,247,0.08); }
 
     .plan-daily-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.6rem; margin: 1rem 0; }
     .plan-daily-card { padding: 0.7rem 0.85rem; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; }
@@ -253,8 +263,9 @@
 
       <div class="limited-banner">
         <span class="limited-label">限時活動</span>
-        <p class="period">活動期間：2026 / 10 / 13 ～ 10 / 17（共 5 天）</p>
-        <p><strong>本頁數據僅適用於當期活動</strong>，銀霜商鋪裡每樣道具的銀貝標價，官方每一期都會調整，下一期請不要直接沿用本頁的數字。<br>（上一期 2026/9 的數據已被覆蓋，本頁保留的是這一期 10/13 ～ 10/17 的分析。）</p>
+        <p class="period">活動期間：2026 / 12 / 31 ～ 2027 / 01 / 04（共 5 天）</p>
+        <p><strong>本頁數據僅適用於當期活動</strong>，銀霜商鋪裡每樣道具的銀貝標價，官方每一期都會調整，下一期請不要直接沿用本頁的數字。<br>（上一期 2026/10 的數據已被覆蓋，本頁保留的是這一期 12/31 ～ 01/04 的分析。）</p>
+        <p style="margin-top:0.6rem;"><strong>🎯 這期的核心重點</strong>：商店 S 級道具只有三項（兩個火晶 ＋ 通用光影卡），A 級 8 項都在 2× 以上 CP 值；禮包結構回到「小額便宜一倍」（$1、$2 CP 值是 $20 以上的 1.9 倍）。<strong>曙光交響 Pass（$20）以 23 倍 CP 值成為本期最必課的單一消費</strong>——光 Pass 解鎖的 200 顆寶石秘典就值 $406 USD；通用光影卡（120 銀貝/張，隨機未擁有相片碎片，價值 $20/張）也是這期意外的 S 級神物。</p>
         <p style="margin-top:0.6rem;"><strong>🧮 想直接算要花多少錢？</strong>→ 切換到下方「<a href="#planner" data-tab-link="planner">購物規劃器</a>」分頁，勾選要收的道具，自動算最省買法。</p>
       </div>
 
@@ -267,7 +278,7 @@
 
       <div class="article-content">
 
-        <p>銀霜商鋪是限時開放的活動商店，用活動代幣「銀貝」來兌換道具。這篇要回答四個問題：完全不課金能拿到多少銀貝、各檔消費各能換到多少銀貝、課金時「晨星積分」這條回饋進度條該怎麼一起算，以及商鋪裡每樣道具換算成實際金錢大概值多少錢。</p>
+        <p>這一期銀霜商鋪在禮包結構上大致延續過去的「小額便宜一倍」（$1、$2 的 CP 值約是大額禮包的 1.9 倍），但多了幾個新東西：新增的「新年序曲」Pass 系統（兩檔，$5 的破曉韻律跟 $20 的曙光交響）、兩種隨機銀貝寶箱當禮包附贈、新增一條「新年積分」進度條獎勵。這篇要回答五個問題：零課金能拿多少銀貝、禮包該怎麼買才划算、兩個 Pass 到底值不值得、商鋪裡每樣道具換算成美金大概值多少，以及新年積分進度條怎麼一起算進去。</p>
 
         <h2>一、完全不課金能拿多少銀貝？</h2>
 
@@ -289,7 +300,7 @@
           </thead>
           <tbody>
             <tr>
-              <td>每日任務</td>
+              <td>每日任務（登入 10 顆、擊殺野獸 5 顆）</td>
               <td class="num">15 顆</td>
               <td class="num">每天 1 次 × 5 天</td>
               <td class="num">75 顆</td>
@@ -301,7 +312,7 @@
               <td class="num">25 顆</td>
             </tr>
             <tr>
-              <td>活動任務「盈途輕歌」</td>
+              <td>活動任務「新年序曲」（舊稱盈途輕歌）</td>
               <td class="num">25 顆</td>
               <td class="num">一次性</td>
               <td class="num">25 顆</td>
@@ -313,7 +324,7 @@
           </tbody>
         </table>
 
-        <p>換句話說，只要每天上線把每日任務做完、順手領走免費禮包，就是穩定的 <strong>20 顆／天</strong>；再加上活動任務「盈途輕歌」一次性的 25 顆，五天下來就是 125 顆。</p>
+        <p>換句話說，只要每天上線把每日任務做完、順手領走免費禮包，就是穩定的 <strong>20 顆／天</strong>；再加上活動任務「新年序曲」一次性的 25 顆，五天下來就是 125 顆。</p>
 
         <div class="tip-box">
           <strong>不要漏領：</strong>每日任務和免費銀貝禮包都是<strong>每天重置</strong>的，當天沒領就是白白少 20 顆。五天全勤和只上線三天，差距是 40 顆——這在商鋪裡往往就是差一樣道具。
@@ -321,343 +332,507 @@
 
         <h3>⚠️ 有一筆 5 顆刻意沒算進去</h3>
 
-        <p>每日任務裡還有一項「<strong>儲值禮包</strong>」，完成可再拿 <strong>5 顆銀貝</strong>。但這一項的達成條件是<strong>要儲值</strong>，已經不算零課金了，所以上表的 125 顆<strong>沒有</strong>把它算進去。詳細規則放在下一段。</p>
+        <p>每日任務裡還有一項「<strong>任意儲值 1 次</strong>」，完成可再拿 <strong>5 顆銀貝</strong>。但這一項的達成條件是<strong>要儲值</strong>，已經不算零課金了，所以上表的 125 顆<strong>沒有</strong>把它算進去。</p>
 
-        <h2>二、課金能多拿多少銀貝？</h2>
+        <h2>二、禮包該怎麼買？</h2>
 
-        <p>課金會從兩個地方增加銀貝：一個是每日任務裡的「儲值禮包」，另一個是「霜色祝福」這個讓每日任務獎勵翻倍的禮包。兩者可以疊加。</p>
+        <p>這一期活動商店開放七檔銀貝禮包，全部<strong>每日限購 1 包</strong>、每天重置。CP 值結構延續過去：<strong>$1、$2 是最划算的（每美金 21.2 顆銀貝），$20 以上掉到 11.4 顆／$——小額便宜將近一倍</strong>。</p>
 
-        <h3>1.「儲值禮包」——每天課一次，多拿 5 顆</h3>
+        <h3>1. 禮包價目與 CP 值表</h3>
 
-        <p>這一項的規則要看仔細：<strong>每天儲值一次、領 5 顆，隔天重置</strong>。它不是「課一次就解鎖後面每天自動送」，而是<strong>五天都要各儲值一次</strong>，才拿得滿 5 × 5 = 25 顆。</p>
+        <p>每一檔的內容拆成兩種：<strong>「直接給的銀貝」</strong>＋<strong>「隨機銀貝寶箱」</strong>。禮包圖示上的大數字（500、2500、50000……）其實是<strong>附贈的鑽石數</strong>，不是銀貝——這期禮包真正給的銀貝是下面表裡「直接銀貝」那一欄的數字，很多檔其實才幾十到幾百顆。禮包附贈的其他道具（戰備寶箱、強化經驗零件、資源補給箱）幾乎都是零價值或低價值，分析時只看銀貝就好。</p>
 
-        <p>好消息是門檻很低：<strong>買任何一個付費禮包都算數</strong>，沒有金額下限。所以最便宜的達成方式，就是每天買那個 1 美金的「普通銀貝禮包1」——花 1 美金，拿到禮包本身的 20 顆，再解鎖儲值禮包的 5 顆。</p>
-
-        <div class="tip-box">
-          <strong>最容易被忽略的一點：</strong>如果你本來就打算在這個活動花錢，<strong>把預算拆成五天分開買，不要第一天一次買完</strong>。同樣的錢，分五天買可以多拿 25 顆銀貝；集中在第一天買完，這 25 顆就只剩 5 顆。
-        </div>
-
-        <h3>2.「霜色祝福」——每日任務獎勵翻倍</h3>
-
-        <p>「霜色祝福」是一個活動期間限定的禮包，<strong>售價 5 美金</strong>，買了之後<strong>每日任務的獎勵全部變兩倍</strong>：</p>
+        <p>兩種寶箱的機率跟期望值：</p>
 
         <ul>
-          <li>每日任務的免費部分：<strong>15 顆 → 30 顆</strong></li>
-          <li>每日任務的儲值禮包部分：<strong>5 顆 → 10 顆</strong></li>
-          <li>合計每日任務從 20 顆變成 <strong>40 顆／天</strong></li>
+          <li><strong>華美銀貝寶箱</strong>：200 銀貝（0.1%）／ 40 銀貝（5%）／ 20 銀貝（94.9%）→ 期望值 <strong>21.18 顆</strong></li>
+          <li><strong>至尊銀貝寶箱</strong>：1,000 銀貝（0.1%）／ 200 銀貝（5%）／ 100 銀貝（94.9%）→ 期望值 <strong>105.9 顆</strong></li>
         </ul>
-
-        <p>另外它也會讓活動任務「盈途輕歌」的獎勵變多。不過要注意：<strong>「盈途輕歌」給的銀貝還是 25 顆，沒有變多</strong>，增加的是銀貝以外的其他獎勵。</p>
-
-        <p>另外霜色祝福本身也是付費禮包，所以<strong>買它的那天就已經滿足當天的儲值條件</strong>，第一天不用再另外買別的東西。</p>
-
-        <div class="tip-box">
-          <strong>要買就早點買：</strong>霜色祝福的價值來自「每日任務翻倍」，而每日任務是每天重置的。第一天就買，五天全部翻倍；拖到第四天才買，就只剩兩天份的翻倍效果。<strong>買得越晚，同樣的錢拿到的銀貝越少。</strong>
-        </div>
-
-        <h3>3. 每日銀貝禮包價目表</h3>
-
-        <p>活動期間商店會開放七種銀貝禮包，全部<strong>每日限購</strong>、每天重置：</p>
 
         <table>
           <thead>
             <tr>
               <th>禮包名稱</th>
-              <th class="num">價格</th>
-              <th class="num">銀貝</th>
-              <th class="num">每 1 美金可得</th>
+              <th class="num">美金</th>
+              <th class="num">台幣</th>
+              <th class="num">直接銀貝</th>
+              <th class="num">附贈銀貝<br>（含寶箱期望）</th>
+              <th class="num">總銀貝</th>
+              <th class="num">每 $1 可得</th>
               <th class="num">每日限購</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>普通銀貝禮包1</td>
+              <td>普通銀貝禮包 1</td>
               <td class="num">$1</td>
-              <td class="num">20 顆</td>
-              <td class="num"><strong style="color:var(--success);">20.0 顆</strong></td>
+              <td class="num">33</td>
+              <td class="num">0</td>
+              <td class="num">1 華美箱 → 21.18</td>
+              <td class="num">21.18</td>
+              <td class="num"><strong style="color:var(--success);">21.2 顆</strong></td>
               <td class="num">1 包</td>
             </tr>
             <tr>
-              <td>普通銀貝禮包2</td>
+              <td>普通銀貝禮包 2</td>
               <td class="num">$2</td>
-              <td class="num">40 顆</td>
-              <td class="num"><strong style="color:var(--success);">20.0 顆</strong></td>
+              <td class="num">70</td>
+              <td class="num">0</td>
+              <td class="num">2 華美箱 → 42.36</td>
+              <td class="num">42.36</td>
+              <td class="num"><strong style="color:var(--success);">21.2 顆</strong></td>
               <td class="num">1 包</td>
             </tr>
             <tr>
-              <td>普通銀貝禮包3</td>
+              <td>普通銀貝禮包 3</td>
               <td class="num">$5</td>
-              <td class="num">80 顆</td>
-              <td class="num">16.0 顆</td>
+              <td class="num">170</td>
+              <td class="num">40</td>
+              <td class="num">2 華美箱 → 42.36</td>
+              <td class="num">82.36</td>
+              <td class="num">16.5 顆</td>
               <td class="num">1 包</td>
             </tr>
             <tr>
               <td>良好銀貝禮包</td>
               <td class="num">$10</td>
-              <td class="num">120 顆</td>
-              <td class="num">12.0 顆</td>
+              <td class="num">330</td>
+              <td class="num">60</td>
+              <td class="num">3 華美箱 → 63.54</td>
+              <td class="num">123.54</td>
+              <td class="num">12.4 顆</td>
               <td class="num">1 包</td>
             </tr>
             <tr>
               <td>稀有銀貝禮包</td>
               <td class="num">$20</td>
-              <td class="num">200 顆</td>
-              <td class="num">10.0 顆</td>
+              <td class="num">670</td>
+              <td class="num">100</td>
+              <td class="num">6 華美箱 → 127.08</td>
+              <td class="num">227.08</td>
+              <td class="num"><strong style="color:var(--danger);">11.4 顆</strong></td>
               <td class="num">1 包</td>
             </tr>
             <tr>
               <td>史詩銀貝禮包</td>
               <td class="num">$50</td>
-              <td class="num">500 顆</td>
-              <td class="num">10.0 顆</td>
+              <td class="num">1,690</td>
+              <td class="num">250</td>
+              <td class="num">3 至尊箱 → 317.70</td>
+              <td class="num">567.70</td>
+              <td class="num"><strong style="color:var(--danger);">11.4 顆</strong></td>
               <td class="num">1 包</td>
             </tr>
             <tr>
               <td>傳說銀貝禮包</td>
               <td class="num">$100</td>
-              <td class="num">1,000 顆</td>
-              <td class="num">10.0 顆</td>
-              <td class="num">3 包</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <h4 style="margin-top:1.5rem; color:var(--text-primary);">關於台幣價格</h4>
-
-        <p>本篇一律用美金計價，因為<strong>不同人的課金管道不一樣，同一個禮包實際付的台幣可能有落差</strong>。以下是遊戲內直接刷卡的台幣定價，僅供參考：</p>
-
-        <table>
-          <thead>
-            <tr>
-              <th class="num">美金</th>
-              <th class="num">$1</th>
-              <th class="num">$2</th>
-              <th class="num">$5</th>
-              <th class="num">$10</th>
-              <th class="num">$20</th>
-              <th class="num">$50</th>
-              <th class="num">$100</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="num">台幣</td>
-              <td class="num">33</td>
-              <td class="num">70</td>
-              <td class="num">170</td>
-              <td class="num">330</td>
-              <td class="num">670</td>
-              <td class="num">1,690</td>
               <td class="num">3,290</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <p style="font-size:0.9rem; color:var(--text-muted);">可以看到官方的換算率本身就不太一致（每美金約 33～35 元不等）。如果你是透過其他管道儲值，實際成本還會再不一樣，所以下面的效率計算全部以美金為準。</p>
-
-        <h3>⚠️ 重點：越貴的禮包，CP 值越差</h3>
-
-        <p>這點跟一般手遊的直覺完全相反，一定要注意看「每 1 美金可得」那一欄：</p>
-
-        <ul>
-          <li><strong>$1 和 $2 這兩檔：20 顆／美金</strong>——全場最划算</li>
-          <li>$5 這檔掉到 16 顆／美金</li>
-          <li>$10 這檔掉到 12 顆／美金</li>
-          <li><strong>$20 以上全部只有 10 顆／美金</strong>——效率只剩最小檔的一半</li>
-        </ul>
-
-        <p>換句話說，用 $100 的傳說禮包買銀貝，等於用兩倍的價錢在買同樣的東西。<strong>不管你預算多少，一定要從最小的禮包開始買，由便宜往貴的方向買上去。</strong></p>
-
-        <h3>照預算該怎麼買（每日）</h3>
-
-        <p>按照「便宜的先買」的原則，每天的最佳買法如下。因為是每日限購，這張表每天都可以重來一次：</p>
-
-        <table>
-          <thead>
-            <tr>
-              <th class="num">當日預算</th>
-              <th>買什麼</th>
-              <th class="num">當日銀貝</th>
-              <th class="num">平均效率</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="num">$1</td>
-              <td>普通1</td>
-              <td class="num">20 顆</td>
-              <td class="num">20.0 顆/$</td>
-            </tr>
-            <tr>
-              <td class="num">$3</td>
-              <td>普通1＋2</td>
-              <td class="num">60 顆</td>
-              <td class="num">20.0 顆/$</td>
-            </tr>
-            <tr>
-              <td class="num">$8</td>
-              <td>普通1＋2＋3</td>
-              <td class="num">140 顆</td>
-              <td class="num">17.5 顆/$</td>
-            </tr>
-            <tr>
-              <td class="num">$18</td>
-              <td>以上全部＋良好</td>
-              <td class="num">260 顆</td>
-              <td class="num">14.4 顆/$</td>
-            </tr>
-            <tr>
-              <td class="num">$38</td>
-              <td>以上全部＋稀有</td>
-              <td class="num">460 顆</td>
-              <td class="num">12.1 顆/$</td>
-            </tr>
-            <tr>
-              <td class="num">$88</td>
-              <td>以上全部＋史詩</td>
-              <td class="num">960 顆</td>
-              <td class="num">10.9 顆/$</td>
-            </tr>
-            <tr>
-              <td class="num">$188</td>
-              <td>以上全部＋傳說 ×1</td>
-              <td class="num">1,960 顆</td>
-              <td class="num">10.4 顆/$</td>
-            </tr>
-            <tr>
-              <td class="num">$388</td>
-              <td>全部買滿（傳說 ×3）</td>
-              <td class="num">3,960 顆</td>
-              <td class="num">10.2 顆/$</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <p>每天全部買滿是 $388、可得 3,960 顆；五天全滿就是 <strong>$1,940 換 19,800 顆銀貝</strong>。這是這個活動的天花板。</p>
-
-        <h3>💡 最超值的玩法：每天 1 美金</h3>
-
-        <p>把前面所有規則合起來看，會冒出一個 CP 值高到誇張的玩法：<strong>連續五天，每天只買那個 1 美金的普通銀貝禮包1。</strong></p>
-
-        <p>總共花 5 美金，你會拿到：</p>
-
-        <ul>
-          <li>禮包本身：20 顆 × 5 天 ＝ <strong>100 顆</strong></li>
-          <li>解鎖每日任務的儲值禮包：5 顆 × 5 天 ＝ <strong>25 顆</strong></li>
-          <li>原本就有的免費部分：<strong>125 顆</strong></li>
-        </ul>
-
-        <div class="stat-highlight">
-          <span class="stat-number">$5</span>
-          <span class="stat-caption">讓你的銀貝從 125 顆 → 250 顆，直接翻倍</span>
-        </div>
-
-        <p>這 5 美金換到 125 顆銀貝，等於 <strong>25 顆／美金</strong>——比商店裡任何一個禮包的效率都還要高（最好的禮包也才 20 顆／美金）。原因就是它同時吃到了「小禮包效率最高」和「每天儲值送 5 顆」這兩個機制。</p>
-
-        <p>如果你這輩子只想在這個活動花一次錢，就是這個玩法。</p>
-
-        <h3>4. 霜色祝福（$5）到底值不值得買？</h3>
-
-        <p>霜色祝福的效果是每日任務翻倍，但它<strong>能翻多少，取決於你有沒有每天儲值</strong>——因為「儲值禮包」那 5 顆要有儲值才拿得到，翻倍才有東西可翻。所以答案分兩種情況：</p>
-
-        <ul>
-          <li><strong>你會每天儲值：</strong>每日任務從 20 顆／天變成 40 顆／天，五天多拿 <strong>100 顆</strong>。$5 換 100 顆＝<strong>20 顆／美金</strong>，跟全場最好的禮包效率同級，而且還附帶非銀貝獎勵翻倍。<strong>值得買。</strong></li>
-          <li><strong>你只想花這 $5、其他天不儲值：</strong>只有免費那 15 顆會翻倍，五天多拿 85 顆，效率剩 <strong>17 顆／美金</strong>。純看銀貝的話，<strong>還不如把這 $5 拆成每天 $1 買銀貝禮包</strong>（那樣是 25 顆／美金）。</li>
-        </ul>
-
-        <h3>課金方案總比較</h3>
-
-        <p>把幾種常見的花法放在一起比較（銀貝總量已包含任務＋禮包的全部來源）：</p>
-
-        <table>
-          <thead>
-            <tr>
-              <th>方案</th>
-              <th class="num">花費</th>
-              <th class="num">銀貝總量</th>
-              <th class="num">比免費多拿</th>
-              <th class="num">每美金效率</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>A. 完全不課金</td>
-              <td class="num">$0</td>
-              <td class="num">125 顆</td>
-              <td class="num">—</td>
-              <td class="num">—</td>
-            </tr>
-            <tr>
-              <td><strong>B. 每天買 $1 銀貝禮包</strong></td>
-              <td class="num">$5</td>
-              <td class="num">250 顆</td>
-              <td class="num">+125 顆</td>
-              <td class="num"><strong style="color:var(--success);">25.0 顆</strong></td>
-            </tr>
-            <tr>
-              <td>C. 只買霜色祝福</td>
-              <td class="num">$5</td>
-              <td class="num">210 顆</td>
-              <td class="num">+85 顆</td>
-              <td class="num">17.0 顆</td>
-            </tr>
-            <tr>
-              <td><strong>D. 霜色祝福 ＋ 每天買 $1 禮包</strong></td>
-              <td class="num">$10</td>
-              <td class="num">350 顆</td>
-              <td class="num">+225 顆</td>
-              <td class="num">22.5 顆</td>
+              <td class="num">500</td>
+              <td class="num">6 至尊箱 → 635.40</td>
+              <td class="num">1,135.40</td>
+              <td class="num"><strong style="color:var(--danger);">11.4 顆</strong></td>
+              <td class="num">1 包</td>
             </tr>
           </tbody>
         </table>
 
         <div class="tip-box">
-          <strong>怎麼選：</strong>如果只打算花 5 美金，選 <strong>B</strong>（每天 $1 禮包）——同樣的錢比買霜色祝福多拿 40 顆銀貝。如果願意花到 10 美金，選 <strong>D</strong>，兩個一起買，效果會疊加。<br>
-          要注意 C 之所以效率最低，是因為霜色祝福的翻倍需要「每天有儲值」才發揮得完整；單買它而其他天都不花錢，等於只用到一半的效果。
+          <strong>關於台幣價格：</strong>遊戲內禮包頁面顯示的「\$33.00、\$170.00、\$3,290.00」其實是台幣，不是美金。本篇所有 CP 值都用美金計算，上表「台幣」欄是遊戲內直接刷卡的定價（台灣區）。如果透過寒霜之星付款，實際台幣支出會略低（約 NT$28.6 換 US$1）。
         </div>
 
-        <p>預算超過 $10 的人，順序就是：<strong>霜色祝福先買 → 再按前面的階梯表由便宜往貴買銀貝禮包</strong>。</p>
+        <h3>2. 排序與策略</h3>
 
-        <h2>三、別忘了「晨星積分」這條回饋進度條</h2>
+        <p>從「每 $1 可得」欄可以看出：</p>
 
-        <p>活動還有第二條進度條叫「<strong>晨星積分</strong>」，達到指定分數就能領一次回饋。它跟銀貝幾乎是綁在一起的，<strong>課金前一定要把它一起算進去</strong>，否則很容易發生「多花一點點就能多領一階，但你剛好停在門檻前面」的情況。</p>
+        <ul>
+          <li><strong>$1、$2：並列最便宜 21.2 顆／$</strong></li>
+          <li><strong>$5：16.5 顆／$</strong>（中等）</li>
+          <li><strong>$10 良好禮包：12.4 顆／$</strong></li>
+          <li><strong>$20／$50／$100：並列最貴 11.4 顆／$</strong>——比小額差了 <strong>86%</strong></li>
+        </ul>
 
-        <h3>晨星積分怎麼拿</h3>
+        <p>這就是過去幾期觀察到的「小額便宜一倍」結構。<strong>預算有限的話，優先五天都買 $1 和 $2，再往上疊</strong>。缺銀貝就一路往上加到 $5、$10、$20……直到湊夠。</p>
+
+        <div class="tip-box">
+          <strong>買法建議：</strong>
+          <br>• 預算 $3~$15：五天每天 $1+$2（共 $15，318 顆銀貝）——能買 S 級全部＋部分 A 級
+          <br>• 預算 $40：上面 ＋ 五天每天 $5（共 $40，730 顆銀貝）——能買 S 級＋A 級小半
+          <br>• 預算 $90：上面 ＋ 五天每天 $10（共 $90，1,348 顆銀貝）——S＋A 多數已入手
+          <br>• 預算 $190+：再加 $20（共 $190，2,484 銀貝）——S＋A 全收 7,500 顆的四成
+          <br>• 每天記得買至少一個 $1 禮包，順便解鎖每日任務的「儲值 5 顆」
+          <br>• <strong>整場活動禮包能給的銀貝上限約 10,999 顆</strong>，再加免費 125＋Pass 300＋儲值 25 總共約 11,500 顆
+        </div>
+
+        <h2>三、兩個 Pass 到底要不要買？</h2>
+
+        <p>這一期多了「新年序曲」Pass 系統，分三條獎勵線（銅琴免費／銀琴 $5／金琴 $20）。要拿銀琴跟金琴的獎勵要分別買 Pass：</p>
+
+        <div class="stat-highlight" style="background: rgba(22,163,74,0.08); border-color: var(--success);">
+          <span class="stat-number" style="color:var(--success);">23×</span>
+          <span class="stat-caption"><strong style="color:var(--success);">曙光交響 Pass（$20）的 CP 值——必買</strong></span>
+        </div>
+
+        <h3>1. 🥇 曙光交響 Pass（$20）——必買，23 倍</h3>
+
+        <p>這個 Pass 讓玩家解鎖「金琴條」的獎勵。拿音符（每日任務給）推進進度，吃滿需要累積 4,000 音符。每天 6 項任務各給 200 音符（1,200 顆／天），五天夠吃滿。買了之後所有已達成的獎勵會一次性補發，之後每推進一檔即時解鎖。</p>
+
+        <p>金琴條 20 檔全獎勵拆解（按常規管道基準價估值）：</p>
 
         <table>
           <thead>
             <tr>
-              <th>來源</th>
-              <th class="num">可得積分</th>
-              <th>說明</th>
+              <th>獎勵</th>
+              <th class="num">數量</th>
+              <th class="num">單價</th>
+              <th class="num">小計</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>活動任務「盈途輕歌」</td>
-              <td class="num">50 分</td>
-              <td>整條進度條做完，一次性</td>
+              <td><strong>寶石秘典 ⭐ 主要價值來源</strong></td>
+              <td class="num">200</td>
+              <td class="num">$2.03</td>
+              <td class="num"><strong>$406.00</strong></td>
             </tr>
             <tr>
-              <td>每日任務</td>
-              <td class="num">10 分／天</td>
-              <td><strong>登入即得</strong>，不用花錢。買了霜色祝福變 <strong>20 分／天</strong></td>
+              <td>火晶</td>
+              <td class="num">280</td>
+              <td class="num">$0.0744</td>
+              <td class="num">$20.83</td>
             </tr>
             <tr>
-              <td>銀貝禮包</td>
-              <td class="num">1 分 ／ 1 顆銀貝</td>
-              <td>禮包給你幾顆銀貝，就給你幾分</td>
+              <td>神秘徽章</td>
+              <td class="num">10,000</td>
+              <td class="num">$0.002</td>
+              <td class="num">$20.00</td>
+            </tr>
+            <tr>
+              <td>鑽石</td>
+              <td class="num">6,000</td>
+              <td class="num">$0.001</td>
+              <td class="num">$6.00</td>
+            </tr>
+            <tr>
+              <td>100 強化經驗零件</td>
+              <td class="num">40</td>
+              <td class="num">$0.0758</td>
+              <td class="num">$3.03</td>
+            </tr>
+            <tr>
+              <td>1 小時加速</td>
+              <td class="num">20</td>
+              <td class="num">$0.0968</td>
+              <td class="num">$1.94</td>
+            </tr>
+            <tr>
+              <td>銀貝</td>
+              <td class="num">250</td>
+              <td class="num">$0.0472</td>
+              <td class="num">$11.80</td>
+            </tr>
+            <tr class="total-row">
+              <th colspan="3">總價值</th>
+              <th class="num">約 $470</th>
             </tr>
           </tbody>
         </table>
 
-        <p>注意最後一項：<strong>只有「花錢買的銀貝禮包」會給晨星積分</strong>，任務送的那些免費銀貝不算。所以晨星積分基本上就是「你花了多少錢」的另一種寫法。</p>
+        <p>$20 Pass 換 $470 的獎勵——<strong>CP 值 23 倍</strong>。只要你能在剩下活動時間做完每日任務拿到 4,000 音符（五天全勤的話很容易），這個 Pass 就是這期最划算的單一消費。</p>
 
-        <p>不花任何錢的話，五天下來是 <strong>50（盈途輕歌）＋ 10 × 5（每日任務）＝ 100 分</strong>；買了霜色祝福則是 <strong>50 ＋ 20 × 5 ＝ 150 分</strong>。</p>
+        <div class="tip-box">
+          <strong>單看寶石秘典：</strong>Pass 給 200 顆，每顆常規管道 $2.03，光這一項就值 $406。寶石秘典是中後期熔爐升領主寶石的核心材料，就算你不缺其他東西，光為了這 200 顆秘典都該買。
+        </div>
 
-        <h3>回饋門檻</h3>
+        <h3>2. 🥈 破曉韻律 Pass（$5）——划算 1.5 倍，加上永久防禦加成就該買</h3>
 
-        <p>晨星積分的回饋分成六階，本期各階的獎勵如下：</p>
+        <p>這個 Pass 解鎖「銀琴條」+「每日任務獎勵翻倍」。硬貨幣拆解：</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>獎勵</th>
+              <th class="num">數量</th>
+              <th class="num">小計</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>鑽石</td><td class="num">1,500</td><td class="num">$1.50</td></tr>
+            <tr><td>100 強化經驗零件</td><td class="num">2</td><td class="num">$0.15</td></tr>
+            <tr><td>銀貝</td><td class="num">50</td><td class="num">$2.36</td></tr>
+            <tr><td>每日任務銀貝翻倍（×5 天多拿 75 顆）</td><td class="num">—</td><td class="num">$3.54</td></tr>
+            <tr><td>每日任務 5 分鐘加速翻倍</td><td class="num">—</td><td class="num">$0.30</td></tr>
+            <tr><td>技能書、EXP 瓶、黃金鑰匙、領主體力</td><td class="num">—</td><td class="num">$0（零價值）</td></tr>
+            <tr class="total-row">
+              <th colspan="2">硬貨幣小計</th>
+              <th class="num">約 $7.85</th>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>純看硬貨幣是 <strong>1.57 倍（划算）</strong>——主要靠銀貝直接給 50 顆＋每日任務翻倍多拿 75 顆的這 125 銀貝墊基。但 Pass 還會給一個<strong>永久部隊防禦 +2% 的歲月留影頭像框</strong>——這個東西常規管道買不到，沒有基準價可以錨，算是額外的 bonus。</p>
+
+        <ul>
+          <li>硬貨幣已經 1.5 倍划算，有買必賺</li>
+          <li>再加 +2% 永久防禦（永久被動，裝了就永遠有）</li>
+          <li>$5 檔位本來就是最便宜的課金等級，進門門檻低</li>
+        </ul>
+
+        <p>參考數字：遊戲裡拿「+2% 永久防禦」的其他管道（研究、英雄升星、裝備套裝）通常都要幾千鑽或一整組研究時間，所以這個頭像框其實不便宜。但如果你目前在火七、火八以下，防禦力的瓶頸還不在這 2%，那純粹靠硬貨幣 1.5 倍決定要不要買就好。</p>
+
+        <h2>四、商鋪裡每樣道具值不值得買</h2>
+
+        <p>核心公式：<strong>每顆銀貝的美金成本 ≈ $0.0472</strong>（上表最便宜的 $1、$2 禮包反推）。拿商品的常規管道基準價除以銀貝標價，就是每顆銀貝實際換到的美金——除出來的倍率越高就越划算。<strong>倍率 1 代表「跟去常規管道買一樣貴」，低於 1 的就該去常規管道買</strong>：</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>等級</th>
+              <th>道具</th>
+              <th class="num">數量</th>
+              <th class="num">銀貝</th>
+              <th class="num">限購</th>
+              <th class="num">倍率</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="cp-badge cp-S">S</span></td>
+              <td>🔥 火晶（熱門特價，每日限購 1）</td>
+              <td class="num">70</td>
+              <td class="num">30</td>
+              <td class="num">5</td>
+              <td class="num"><strong>3.7×</strong></td>
+            </tr>
+            <tr>
+              <td><span class="cp-badge cp-S">S</span></td>
+              <td>🔥 火晶</td>
+              <td class="num">20</td>
+              <td class="num">10</td>
+              <td class="num">50</td>
+              <td class="num"><strong>3.2×</strong></td>
+            </tr>
+            <tr>
+              <td><span class="cp-badge cp-S">S</span></td>
+              <td>✨ 通用光影卡（隨機未擁有相片碎片）</td>
+              <td class="num">1</td>
+              <td class="num">120</td>
+              <td class="num">3</td>
+              <td class="num"><strong>3.5×</strong></td>
+            </tr>
+            <tr>
+              <td><span class="cp-badge cp-A">A</span></td>
+              <td>💎 秘銀</td>
+              <td class="num">1</td>
+              <td class="num">40</td>
+              <td class="num">25</td>
+              <td class="num"><strong>2.7×</strong></td>
+            </tr>
+            <tr>
+              <td><span class="cp-badge cp-A">A</span></td>
+              <td>🥈 強韌合金</td>
+              <td class="num">10,000</td>
+              <td class="num">10</td>
+              <td class="num">100</td>
+              <td class="num"><strong>2.4×</strong></td>
+            </tr>
+            <tr>
+              <td><span class="cp-badge cp-A">A</span></td>
+              <td>🧪 拋光液</td>
+              <td class="num">100</td>
+              <td class="num">10</td>
+              <td class="num">100</td>
+              <td class="num"><strong>2.4×</strong></td>
+            </tr>
+            <tr>
+              <td><span class="cp-badge cp-A">A</span></td>
+              <td>📕 寶石秘典</td>
+              <td class="num">1</td>
+              <td class="num">20</td>
+              <td class="num">80</td>
+              <td class="num"><strong>2.2×</strong></td>
+            </tr>
+            <tr>
+              <td><span class="cp-badge cp-A">A</span></td>
+              <td>⭐ 神秘徽章</td>
+              <td class="num">500</td>
+              <td class="num">10</td>
+              <td class="num">30</td>
+              <td class="num"><strong>2.1×</strong></td>
+            </tr>
+            <tr>
+              <td><span class="cp-badge cp-A">A</span></td>
+              <td>🐾 寵物口糧袋</td>
+              <td class="num">3,000</td>
+              <td class="num">10</td>
+              <td class="num">50</td>
+              <td class="num"><strong>2.1×</strong></td>
+            </tr>
+            <tr>
+              <td><span class="cp-badge cp-A">A</span></td>
+              <td>⚡ 1 小時研究加速</td>
+              <td class="num">9</td>
+              <td class="num">10</td>
+              <td class="num">50</td>
+              <td class="num"><strong>2.0×</strong></td>
+            </tr>
+            <tr>
+              <td><span class="cp-badge cp-A">A</span></td>
+              <td>⚡ 1 小時訓練加速</td>
+              <td class="num">9</td>
+              <td class="num">10</td>
+              <td class="num">50</td>
+              <td class="num"><strong>2.0×</strong></td>
+            </tr>
+            <tr>
+              <td><span class="cp-badge cp-B">B</span></td>
+              <td>⚡ 1 小時通用加速</td>
+              <td class="num">8</td>
+              <td class="num">10</td>
+              <td class="num">50</td>
+              <td class="num">1.2～2.2×</td>
+            </tr>
+            <tr>
+              <td><span class="cp-badge cp-B">B</span></td>
+              <td>💠 專精能源石（熱門特價，每日限購 1）</td>
+              <td class="num">75</td>
+              <td class="num">120</td>
+              <td class="num">5</td>
+              <td class="num">1.8×</td>
+            </tr>
+            <tr>
+              <td><span class="cp-badge cp-B">B</span></td>
+              <td>📖 寶石手冊</td>
+              <td class="num">32</td>
+              <td class="num">20</td>
+              <td class="num">80</td>
+              <td class="num">1.8×</td>
+            </tr>
+            <tr>
+              <td><span class="cp-badge cp-B">B</span></td>
+              <td>📜 寶石圖紙</td>
+              <td class="num">32</td>
+              <td class="num">20</td>
+              <td class="num">80</td>
+              <td class="num">1.8×</td>
+            </tr>
+            <tr>
+              <td><span class="cp-badge cp-B">B</span></td>
+              <td>📦 英雄裝備幸運寶箱（量販 ×28）</td>
+              <td class="num">28</td>
+              <td class="num">50</td>
+              <td class="num">100</td>
+              <td class="num"><strong>1.65×</strong></td>
+            </tr>
+            <tr>
+              <td><span class="cp-badge cp-B">B</span></td>
+              <td>💠 專精能源石</td>
+              <td class="num">28</td>
+              <td class="num">50</td>
+              <td class="num">40</td>
+              <td class="num">1.6×</td>
+            </tr>
+            <tr>
+              <td><span class="cp-badge cp-B">B</span></td>
+              <td>🧩 傳說通用英雄碎片（熱門特價，每日限購 1）</td>
+              <td class="num">10</td>
+              <td class="num">70</td>
+              <td class="num">5</td>
+              <td class="num">1.4×</td>
+            </tr>
+            <tr>
+              <td><span class="cp-badge cp-B">B</span></td>
+              <td>🐾 寵物突破材料客製化箱子</td>
+              <td class="num">4</td>
+              <td class="num">20</td>
+              <td class="num">50</td>
+              <td class="num">1.18×</td>
+            </tr>
+            <tr>
+              <td><span class="cp-badge cp-B">B</span></td>
+              <td>🎁 傳說英雄裝備客製化箱子</td>
+              <td class="num">1</td>
+              <td class="num">250</td>
+              <td class="num">2</td>
+              <td class="num">1.1×</td>
+            </tr>
+            <tr>
+              <td><span class="cp-badge cp-C">C</span></td>
+              <td>🔥 高級野性印記（金色寵物洗鍊石）</td>
+              <td class="num">1</td>
+              <td class="num">20</td>
+              <td class="num">50</td>
+              <td class="num">0.88×</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="tip-box">
+          <strong>✅ 這期沒有大地雷</strong>：所有商品的 CP 值都 ≥ 0.88×，最低的「高級野性印記」也還算接近等值。<strong>唯一需要想一下的只有高級野性印記（C 級 0.88×）</strong>——常規管道的萌寵客製化稍微划算一點點（12%），所以如果你很常刷寵物的話，可以把 1,000 銀貝留下來買別的。
+          <br><br>其他商品則依你的玩法需求優先：攻擊戰力→火晶、裝備升星→秘銀/強韌合金/拋光液、英雄抽卡/光環→通用光影卡、建城加速→三種 1h 加速。
+        </div>
+
+        <h3>關於 S 級／A 級道具的「限購上限」</h3>
+
+        <p>這一期 S 級道具有三項：火晶熱門特價（限購 5）、火晶常規款（限購 50）、通用光影卡（限購 3）。<strong>反過來想：把所有想收的道具買滿，總共需要多少銀貝，再看自己要花多少錢</strong>。</p>
+
+        <p>S 級（倍率 3× 以上）全部買滿的銀貝需求：</p>
+
+        <ul>
+          <li>火晶熱門 5 × 30 ＝ 150 銀貝</li>
+          <li>火晶常規 50 × 10 ＝ 500 銀貝</li>
+          <li>通用光影卡 3 × 120 ＝ 360 銀貝</li>
+          <li><strong>S 級合計：1,010 銀貝</strong>（曙光 Pass $20 給 250 銀貝 ＋ 五天買 $1 禮包補 ＝ S 級全收 ≈ $25）</li>
+        </ul>
+
+        <p>A 級（倍率 2.0～2.7×）全部買滿的銀貝需求：</p>
+
+        <ul>
+          <li>秘銀 25 × 40 ＝ 1,000 銀貝</li>
+          <li>強韌合金 100 × 10 ＝ 1,000 銀貝</li>
+          <li>拋光液 100 × 10 ＝ 1,000 銀貝</li>
+          <li>寶石秘典 80 × 20 ＝ 1,600 銀貝</li>
+          <li>神秘徽章 30 × 10 ＝ 300 銀貝</li>
+          <li>寵物口糧袋 50 × 10 ＝ 500 銀貝</li>
+          <li>1 小時研究／訓練加速 50+50 × 10 ＝ 1,000 銀貝</li>
+          <li><strong>A 級合計：6,400 銀貝</strong></li>
+        </ul>
+
+        <p><strong>S+A 全收合計：7,410 銀貝</strong>——扣掉免費 125 ＋ 兩個 Pass 共 300 銀貝，純課禮包要補 ~6,985 銀貝。從最便宜的檔位開始買，大約是 <strong>$80~$100（禮包）＋ $25（兩 Pass）＝ $105~$125 USD</strong>。這 $125 大約買到 <strong>$1,200+ USD</strong> 的常規管道等值道具。</p>
+
+        <p><strong>B 級全部買滿還要再 13,150 銀貝</strong>——加起來 S+A+B 共 20,560 銀貝。<strong>整場禮包天花板是 34,232 銀貝（因為 $100 檔每日限購 5 包 × 5 天 = 25 包獨大）</strong>，所以就算 S+A+B+C 全收也還在上限內，只是要付 $870+ 美金。</p>
+
+        <div class="tip-box">
+          <strong>比例尺（五檔預算）：</strong>
+          <br>• <strong>S 全收 ≈ $25</strong>（兩 Pass ＋ 五天小額禮包）：1,010 銀貝，火晶 ×75 ＋ 通用光影卡 ×3 搞定
+          <br>• <strong>S+A 全收 ≈ $125</strong>：7,410 銀貝，主要戰力養成材料全收
+          <br>• <strong>S+A+B 全收 ≈ $870</strong>：20,560 銀貝，重課才碰得到
+          <br>• <strong>禮包天花板 ≈ $2,965（含 Pass $25）</strong>：34,232 銀貝，S+A+B+C 全收還有餘
+          <br>• 小額玩家（$5~$25）優先 Pass + S 級火晶＋光影卡，剩下的銀貝補 A 級的寶石秘典與秘銀
+        </div>
+
+        <h2>五、新年積分進度條（獨立的回饋條）</h2>
+
+        <p>活動還有第二條進度條叫「<strong>新年積分</strong>」，達到指定分數會解鎖一次回饋。<strong>新年積分跟音符不一樣，只能從禮包附贈取得</strong>，每買一包就加一筆：</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>禮包</th>
+              <th class="num">附贈新年積分</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>普通 1（$1）</td><td class="num">20</td></tr>
+            <tr><td>普通 2（$2）</td><td class="num">40</td></tr>
+            <tr><td>普通 3（$5）</td><td class="num">80</td></tr>
+            <tr><td>良好（$10）</td><td class="num">120</td></tr>
+            <tr><td>稀有（$20）</td><td class="num">200</td></tr>
+            <tr><td>史詩（$50）</td><td class="num">500</td></tr>
+            <tr><td>傳說（$100）</td><td class="num">1,000</td></tr>
+          </tbody>
+        </table>
+
+        <p>新年積分門檻與獎勵（本期）：</p>
 
         <table>
           <thead>
@@ -667,474 +842,123 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td class="num">50 分</td><td>鑽石 ×3,000（1,000 鑽 × 3）</td></tr>
-            <tr><td class="num">200 分</td><td>傳說通用英雄碎片 ×10</td></tr>
-            <tr><td class="num">400 分</td><td>領主裝備材料寶箱 ×25</td></tr>
-            <tr><td class="num">1,000 分</td><td>傳說英雄裝備客製化箱子 ×1</td></tr>
-            <tr><td class="num">2,000 分</td><td>領主寶石材料隨機寶箱 ×50</td></tr>
-            <tr><td class="num">5,000 分</td><td>傳說英雄裝備客製化箱子 ×2</td></tr>
+            <tr><td class="num">100 分</td><td>10 顆銀貝</td></tr>
+            <tr><td class="num">400 分</td><td>2 個寶箱（待確認內容）</td></tr>
+            <tr><td class="num">1,000 分</td><td>100 顆銀貝</td></tr>
+            <tr><td class="num">4,000 分</td><td>5 個金寶箱（看似傳說英雄裝備箱）</td></tr>
+            <tr><td class="num">10,000 分</td><td>1,200 顆銀貝</td></tr>
           </tbody>
         </table>
 
-        <p>幾個品項的參考價值（用 2026-09 基準價估算）：</p>
+        <p>新年積分這條<strong>純粹是「課越多送越多」的回饋結構</strong>——不像上一期的晨星積分有免費來源，這期如果你完全不課金，進度條就是 0。所以規劃課金時把禮包攤開來看每檔能推進多少分，順便蹭一下門檻的回饋。</p>
 
-        <ul>
-          <li><strong>50 分（3,000 鑽石）</strong>：約值 $3，用霜色祝福就能跨過，近乎白拿</li>
-          <li><strong>400 分（領主裝備材料寶箱 ×25）</strong>：單箱約值 $0.15（1 設計圖紙＋4 拋光液＋400 強韌合金），25 箱約 $3.7，<strong>這階的 CP 值其實不高</strong>——別為它多花太多錢</li>
-          <li><strong>1,000 分 ＋ 5,000 分（合計傳說英雄裝備客製化箱子 ×3）</strong>：每箱基準價 $13～25，三箱合計 $40～75。這是整條進度條裡最有感的回饋，<strong>要衝就衝到 5,000 分</strong>（下面會列最省的買法）</li>
-        </ul>
+        <h2>六、外觀類（獨立處理，自己決定）</h2>
 
-        <p>順帶一提，重課的玩家基本上都是直接鎖定最高的 <strong>5,000 分</strong> 在規劃，所以下面特別標出了通往 5,000 分最省的買法。</p>
-
-        <h3>各種課金方案：銀貝與晨星積分對照</h3>
-
-        <p>以下每一列都<strong>已包含霜色祝福</strong>（買它那天就算當天的儲值），銀貝禮包的部分則是「每天都照這個組合買」。銀貝總量包含免費＋任務＋禮包的全部來源：</p>
-
-        <table>
-          <thead>
-            <tr>
-              <th>課金方案</th>
-              <th class="num">總花費</th>
-              <th class="num">銀貝總量</th>
-              <th class="num">晨星積分</th>
-              <th class="num">達成門檻</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>完全不課金（無霜色祝福）</td>
-              <td class="num">$0</td>
-              <td class="num">125</td>
-              <td class="num">100</td>
-              <td class="num">50</td>
-            </tr>
-            <tr>
-              <td>只買霜色祝福</td>
-              <td class="num">$5</td>
-              <td class="num">210</td>
-              <td class="num">150</td>
-              <td class="num">50</td>
-            </tr>
-            <tr>
-              <td>＋第 2～4 天各買 $1 禮包</td>
-              <td class="num">$8</td>
-              <td class="num">300</td>
-              <td class="num">210</td>
-              <td class="num"><strong style="color:var(--success);">200</strong></td>
-            </tr>
-            <tr>
-              <td>＋每天買 $1 禮包</td>
-              <td class="num">$10</td>
-              <td class="num">350</td>
-              <td class="num">250</td>
-              <td class="num">200</td>
-            </tr>
-            <tr>
-              <td>＋每天買 $1、$2</td>
-              <td class="num">$20</td>
-              <td class="num">550</td>
-              <td class="num">450</td>
-              <td class="num"><strong style="color:var(--success);">400</strong></td>
-            </tr>
-            <tr>
-              <td>＋每天買 $1、$2、$5</td>
-              <td class="num">$45</td>
-              <td class="num">950</td>
-              <td class="num">850</td>
-              <td class="num">400</td>
-            </tr>
-            <tr>
-              <td>＋每天買 $1、$2、$5、$10</td>
-              <td class="num">$95</td>
-              <td class="num">1,550</td>
-              <td class="num">1,450</td>
-              <td class="num"><strong style="color:var(--success);">1,000</strong></td>
-            </tr>
-            <tr>
-              <td>＋每天再加 $20</td>
-              <td class="num">$195</td>
-              <td class="num">2,550</td>
-              <td class="num">2,450</td>
-              <td class="num"><strong style="color:var(--success);">2,000</strong></td>
-            </tr>
-            <tr>
-              <td>＋每天再加 $50</td>
-              <td class="num">$445</td>
-              <td class="num">5,050</td>
-              <td class="num">4,950</td>
-              <td class="num"><strong style="color:var(--danger);">2,000 ⚠️</strong></td>
-            </tr>
-            <tr>
-              <td>＋每天再加 $100（傳說 ×1）</td>
-              <td class="num">$945</td>
-              <td class="num">10,050</td>
-              <td class="num">9,950</td>
-              <td class="num">5,000</td>
-            </tr>
-            <tr>
-              <td>全部買滿（傳說 ×3）</td>
-              <td class="num">$1,945</td>
-              <td class="num">20,050</td>
-              <td class="num">19,950</td>
-              <td class="num">5,000</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <h3>兩個要特別注意的位置</h3>
-
-        <p><strong>① 花 $8 就能拿到 200 分那一階。</strong>買了霜色祝福之後你已經有 150 分，只差 50 分。第 2～4 天各買一個 $1 禮包（共 3 美金）就能補到 210 分，順利跨過 200。這是整張表裡 CP 值最高的一步——<strong>3 美金換一整階回饋</strong>。</p>
-
-        <div class="tip-box">
-          <strong>⚠️ ② 每天加買 $50 那一列是個陷阱。</strong>照那樣買會花掉 $445，但晨星積分停在 <strong>4,950 分</strong>——距離最高階的 5,000 分只差 50 分，等於花了四百多美金卻卡在門檻外面。要衝 5,000 分的話，不要照那個買法，看下面。
-        </div>
-
-        <h3>🎯 衝 5,000 分最省的買法</h3>
-
-        <p>先講原理：買了霜色祝福就有 <strong>150 分</strong>的基礎（盈途輕歌 50 ＋ 每日任務 20 × 5 天），所以還差 <strong>4,850 分</strong>要靠禮包補。而禮包給的積分等於銀貝數，所以問題就變成「怎麼用最少的錢買到 4,850 顆銀貝」。</p>
-
-        <p>因為便宜的禮包效率最高，順序一定是<strong>先把小額的買好買滿，再用大額的補差距</strong>。實際的採購清單如下：</p>
-
-        <table>
-          <thead>
-            <tr>
-              <th>禮包</th>
-              <th class="num">單價</th>
-              <th class="num">買幾包</th>
-              <th class="num">花費</th>
-              <th class="num">銀貝／積分</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>普通銀貝禮包1</td><td class="num">$1</td><td class="num">×5</td><td class="num">$5</td><td class="num">100</td></tr>
-            <tr><td>普通銀貝禮包2</td><td class="num">$2</td><td class="num">×5</td><td class="num">$10</td><td class="num">200</td></tr>
-            <tr><td>普通銀貝禮包3</td><td class="num">$5</td><td class="num">×5</td><td class="num">$25</td><td class="num">400</td></tr>
-            <tr><td>良好銀貝禮包</td><td class="num">$10</td><td class="num">×5</td><td class="num">$50</td><td class="num">600</td></tr>
-            <tr><td>稀有銀貝禮包</td><td class="num">$20</td><td class="num">×3</td><td class="num">$60</td><td class="num">600</td></tr>
-            <tr><td>史詩銀貝禮包</td><td class="num">$50</td><td class="num">×2</td><td class="num">$100</td><td class="num">1,000</td></tr>
-            <tr><td>傳說銀貝禮包</td><td class="num">$100</td><td class="num">×2</td><td class="num">$200</td><td class="num">2,000</td></tr>
-            <tr>
-              <th colspan="3">禮包合計</th>
-              <th class="num">$450</th>
-              <th class="num">4,900</th>
-            </tr>
-            <tr>
-              <th colspan="3">＋ 霜色祝福（基礎 150 分）</th>
-              <th class="num">$5</th>
-              <th class="num">150</th>
-            </tr>
-            <tr>
-              <th colspan="3">總計</th>
-              <th class="num" style="color:var(--success);">$455</th>
-              <th class="num" style="color:var(--success);">5,050 分 ✓</th>
-            </tr>
-          </tbody>
-        </table>
-
-        <p>買的時候注意每日限購：<strong>前四種（$1、$2、$5、$10）每天限購 1 包，所以五天都要記得買</strong>；稀有和史詩也是每天 1 包，分散在不同天買就好；傳說每天可買 3 包，湊在哪一天都沒差。</p>
-
-        <div class="tip-box">
-          <strong>省了多少：</strong>照這個清單買是 <strong>$455 → 5,050 分</strong>。如果不管順序、直接每天買到傳說那一檔，要花到 <strong>$945</strong> 才會超過 5,000 分——<strong>差了將近 500 美金</strong>。而前面那個 $445 的買法看起來只差 $10，卻連門檻都沒跨過。<br><br>
-          會差這麼多，就是因為<strong>小額禮包的效率是大額的兩倍</strong>（20 顆／美金 vs 10 顆／美金）。$1 到 $10 那四檔全買滿只要 $90，就能拿到 1,300 分；同樣的 1,300 分如果用傳說禮包買，要花 $130。
-        </div>
-
-        <h2>四、商鋪道具值多少錢？</h2>
-
-        <p>知道銀貝怎麼來之後，就可以反過來問：商鋪裡標價 3,000 顆的那個東西，實際上等於多少錢？</p>
-
-        <h3>一顆銀貝值多少錢</h3>
-
-        <p>因為禮包的效率不一樣，一顆銀貝沒有單一價格，而是一個區間：</p>
-
-        <table>
-          <thead>
-            <tr>
-              <th>情境</th>
-              <th class="num">每顆銀貝成本</th>
-              <th>說明</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>最便宜的買法</td>
-              <td class="num"><strong>$0.05</strong></td>
-              <td>只買 $1、$2 那兩檔（20 顆／美金）</td>
-            </tr>
-            <tr>
-              <td>大量購買時</td>
-              <td class="num"><strong>$0.10</strong></td>
-              <td>$20 以上的禮包全部只有 10 顆／美金</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <div class="tip-box">
-          <strong>如果你只想記一個數字，記 $0.10。</strong>因為 $0.05 那個好價錢每天只有 $3 的額度（普通禮包 1 和 2），量非常小；真的要囤銀貝的人，絕大部分的錢都是花在 10 顆／美金那幾檔上。<strong>用上限估算比較貼近實際要付的錢，也比較不會高估自己買得起什麼。</strong>
-        </div>
-
-        <h3>銀貝數量 → 美金速查</h3>
-
-        <p>看到商鋪標價時可以直接對照這張表：</p>
-
-        <table>
-          <thead>
-            <tr>
-              <th class="num">銀貝標價</th>
-              <th class="num">最便宜買法</th>
-              <th class="num">大量購買時</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td class="num">100 顆</td><td class="num">$5</td><td class="num">$10</td></tr>
-            <tr><td class="num">500 顆</td><td class="num">$25</td><td class="num">$50</td></tr>
-            <tr><td class="num">1,000 顆</td><td class="num">$50</td><td class="num">$100</td></tr>
-            <tr><td class="num">2,000 顆</td><td class="num">$100</td><td class="num">$200</td></tr>
-            <tr><td class="num">3,000 顆</td><td class="num">$150</td><td class="num">$300</td></tr>
-            <tr><td class="num">5,000 顆</td><td class="num">$250</td><td class="num">$500</td></tr>
-          </tbody>
-        </table>
-
-        <p>提醒一下，零課金玩家整場活動只有 <strong>125 顆</strong>。對照上表就知道，那些標價上千顆的東西<strong>本來就不是設計給免費玩家拿的</strong>——與其盯著買不起的，不如把 125 顆花在最實用的品項上。</p>
-
-        <h3>商鋪道具價目表</h3>
-
-        <h4 style="margin-top:1rem; color:var(--text-primary);">① 每日特價（每樣每天限 1、整期上限 5 次）</h4>
-
-        <p>這一期多了一個「每日特價」區塊——三樣道具每天各可以買一次、整期最多買 5 次。<strong>這三樣都比它們在常規銀霜商鋪裡的同款便宜</strong>，看到想要的要記得每天進去買。</p>
-
-        <table>
-          <thead>
-            <tr>
-              <th>物品</th>
-              <th class="num">銀貝</th>
-              <th class="num">整期上限</th>
-              <th class="num">約等於</th>
-              <th>備註</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>火晶 ×70</td><td class="num">30</td><td class="num">5 次</td><td class="num">$1.50–3</td><td style="color:var(--success);">單價比常規款的火晶 ×20／10 銀貝略好</td></tr>
-            <tr><td>專精能源石 ×75</td><td class="num">120</td><td class="num">5 次</td><td class="num">$6–12</td><td>單價比常規款的專精能源石 ×28／50 銀貝略好，<span style="color:var(--warning);">但兩者都貴於客製化戰備（0.87 倍）</span></td></tr>
-            <tr><td>傳說通用英雄碎片 ×1</td><td class="num">70</td><td class="num">5 次</td><td class="num">$3.50–7</td><td>常規管道買不到，難以直接比價</td></tr>
-          </tbody>
-        </table>
-
-        <h4 style="margin-top:1.5rem; color:var(--text-primary);">② 整期商鋪（五天都買得到）</h4>
-
-        <p>依銀貝標價由低到高排列。「約等於」欄位是用前面的 $0.05～$0.10 區間換算<strong>單次購買</strong>的價值：</p>
-
-        <table>
-          <thead>
-            <tr>
-              <th>物品</th>
-              <th class="num">銀貝</th>
-              <th class="num">限購</th>
-              <th class="num">約等於</th>
-              <th class="num">買滿限購需要</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>5 分鐘通用加速 ×5</td><td class="num">1</td><td class="num">999</td><td class="num">$0.05–0.10</td><td class="num">999</td></tr>
-            <tr><td>設計圖紙 ×20</td><td class="num">10</td><td class="num">100</td><td class="num">$0.50–1</td><td class="num">1,000</td></tr>
-            <tr><td>拋光液 ×100</td><td class="num">10</td><td class="num">100</td><td class="num">$0.50–1</td><td class="num">1,000</td></tr>
-            <tr><td>強韌合金 ×10,000</td><td class="num">10</td><td class="num">100</td><td class="num">$0.50–1</td><td class="num">1,000</td></tr>
-            <tr><td>鋼材 ×20,000</td><td class="num">10</td><td class="num">200</td><td class="num">$0.50–1</td><td class="num">2,000</td></tr>
-            <tr><td>1 小時通用加速 ×8</td><td class="num">10</td><td class="num">50</td><td class="num">$0.50–1</td><td class="num">500</td></tr>
-            <tr><td>1 小時研究加速 ×9</td><td class="num">10</td><td class="num">50</td><td class="num">$0.50–1</td><td class="num">500</td></tr>
-            <tr><td>1 小時訓練加速 ×9</td><td class="num">10</td><td class="num">50</td><td class="num">$0.50–1</td><td class="num">500</td></tr>
-            <tr><td>神秘徽章 ×500</td><td class="num">10</td><td class="num">30</td><td class="num">$0.50–1</td><td class="num">300</td></tr>
-            <tr><td>寵物口糧 ×3,000</td><td class="num">10</td><td class="num">50</td><td class="num">$0.50–1</td><td class="num">500</td></tr>
-            <tr><td>火晶 ×20</td><td class="num">10</td><td class="num">50</td><td class="num">$0.50–1</td><td class="num">500</td></tr>
-            <tr><td>寶石秘典 ×1</td><td class="num">20</td><td class="num">80</td><td class="num">$1–2</td><td class="num">1,600</td></tr>
-            <tr><td>寶石圖紙 ×32</td><td class="num">20</td><td class="num">80</td><td class="num">$1–2</td><td class="num">1,600</td></tr>
-            <tr><td>寶石手冊 ×32</td><td class="num">20</td><td class="num">80</td><td class="num">$1–2</td><td class="num">1,600</td></tr>
-            <tr><td>寵物突破材料客製化箱子 ×4</td><td class="num">20</td><td class="num">50</td><td class="num">$1–2</td><td class="num">1,000</td></tr>
-            <tr><td>高級野性印記 ×1</td><td class="num">20</td><td class="num">50</td><td class="num">$1–2</td><td class="num">1,000</td></tr>
-            <tr><td>秘銀 ×1</td><td class="num">40</td><td class="num">25</td><td class="num">$2–4</td><td class="num">1,000</td></tr>
-            <tr><td>晨曦島裝飾自選：飛馳</td><td class="num">40</td><td class="num">30</td><td class="num">$2–4</td><td class="num">1,200</td></tr>
-            <tr><td>英雄裝備幸運寶箱 ×28</td><td class="num">50</td><td class="num">100</td><td class="num">$2.50–5</td><td class="num">5,000</td></tr>
-            <tr><td>專精能源石 ×28</td><td class="num">50</td><td class="num">40</td><td class="num">$2.50–5</td><td class="num">2,000</td></tr>
-            <tr><td>傳說通用裝飾物零件 ×5</td><td class="num">70</td><td class="num">80</td><td class="num">$3.50–7</td><td class="num">5,600</td></tr>
-            <tr><td>通用光影卡 ×1</td><td class="num">120</td><td class="num">3</td><td class="num">$6–12</td><td class="num">360</td></tr>
-            <tr><td>傳說英雄裝備客製化箱子 ×1</td><td class="num">250</td><td class="num">2</td><td class="num">$12.50–25</td><td class="num">500</td></tr>
-            <tr><td>遷城特效裝扮自選：霜雷</td><td class="num">400</td><td class="num">2</td><td class="num">$20–40</td><td class="num">800</td></tr>
-          </tbody>
-        </table>
-
-        <p>把整期商鋪＋每日特價的限購全部買滿，需要 <strong>33,159 顆銀貝</strong>（約 $1,700～$3,400）。但前面算過，就算每天把所有禮包買到頂，五天也只拿得到 20,050 顆——<strong>這個商鋪本來就設計成不可能買完</strong>，一定要取捨。</p>
-
-        <h3>兩個好康、一個陷阱</h3>
-
-        <p><strong>🔥 本期大好康①：火晶大翻身，變成全場最便宜的管道。</strong>上一期的銀霜火晶單價是常規管道的 1.5～3 倍，被我標成「不要在這裡買」。<strong>這一期完全反過來</strong>——常規款 ×20／10 銀貝＝每顆 $0.025～$0.05，比目前最便宜的常規管道（客製化奇貨每顆 $0.0744）<strong>便宜 1.5～3 倍</strong>；每日特價的 ×70／30 銀貝效率再略好一點。限購加起來：整期可以買到 1,350 顆火晶（整期商店 1,000 ＋ 每日特價 350），有在囤火晶的務必買滿。</p>
-
-        <p><strong>✅ 好康②：神秘徽章一樣值得在這裡買。</strong>這是價目表裡能跟遊戲常規售價直接對照的品項之一。商鋪是 10 銀貝換 500 個，換算下來每個約 $0.001～$0.002；而常規禮包是 5 美金 2,500 個，每個 $0.002。<strong>在銀霜商鋪買，最差跟平常一樣，最好便宜一半</strong>。限購 30 組共需 300 銀貝，可換 15,000 個——如果你正在囤神秘徽章，這是個好機會。</p>
-
-        <p><strong>⚠️ 陷阱：1 銀貝的 5 分鐘加速，其實比 10 銀貝的 1 小時加速貴。</strong>算一下每顆銀貝換到多少加速時間：</p>
-
-        <ul>
-          <li>5 分鐘通用加速 ×5＝25 分鐘 ÷ 1 銀貝 ＝ <strong>25 分鐘／銀貝</strong></li>
-          <li>1 小時通用加速 ×8＝480 分鐘 ÷ 10 銀貝 ＝ <strong>48 分鐘／銀貝</strong></li>
-          <li>1 小時研究／訓練加速 ×9＝540 分鐘 ÷ 10 銀貝 ＝ <strong>54 分鐘／銀貝</strong></li>
-        </ul>
-
-        <p>那個 1 銀貝的品項標價最低、限購 999 次，看起來像是散錢好用的選項，實際上效率只有 1 小時加速包的一半。<strong>要買加速就買 10 銀貝那三種。</strong></p>
-
-        <h3>跟常規管道比，到底划不划算？</h3>
-
-        <p>光看銀貝標價很難有感覺，所以這裡改用一個更直接的問法：<strong>同樣花 100 美金，這個道具在「平常就買得到的管道」能拿幾個，在銀霜商鋪又能拿幾個？</strong></p>
-
-        <p>計算基準是 <strong>$100 ＝ 1,000 顆銀貝</strong>（即前面說的 $0.10／顆，取比較保守的上限），並且<strong>已經把限購次數算進去</strong>——有幾樣東西就算你錢夠也買不到那麼多。有每日特價的品項（火晶、專精能源石），下表已經把每日特價＋常規款合併計算了。</p>
-
-        <div class="tip-box">
-          <strong>基準價已更新到 S7（2026-10-28 重算）：</strong>這張表原本用的是 2026-09（第 6 代英雄）的基準價，後來把常規管道重抓了一輪，<strong>發現 S7 有幾樣東西明顯降價</strong>（火晶 -26%、專精能源石／英雄裝備幸運寶箱 -17%），所以下表已經全部改用新基準重算。<br><br>
-          常規管道變便宜（外加找到了更便宜的新管道「工匠的寶庫 $5 檔」），等於<strong>活動商店相對變貴</strong>——所以有三樣東西的結論跟本文最初發布時不一樣了：<strong>專精能源石、英雄裝備幸運寶箱、寶石手冊／寶石圖紙</strong>從「持平～微貴」變成「偏貴」。火晶則是<strong>結論不變，還是本期最該買的</strong>；另外鋼材因為 S7 才有基準，是這次新增的一列。<strong>寶石秘典維持「微划算」</strong>（1.02～1.07 倍，比原本的 1.06 倍幾乎沒變）。<br><br>
-          還有幾樣（設計圖紙、拋光液、強韌合金、神秘徽章）的 S7 新價還沒抓到，仍沿用 2026-09 的數字，這幾列的倍率可能略微高估。<strong>結論性的「划算 vs 很貴」方向可以信，倍率的小數點後面不要太較真。</strong>
-        </div>
+        <p>這一期商店有幾樣外觀類道具，其中部分綁了<strong>永久部隊被動加成</strong>。因為「外觀價值」本來就因人而異，常規管道也買不到同等品，沒有基準價可以錨，<strong>這些就不排進 CP 值榜，列出來讓讀者自己決定</strong>：</p>
 
         <table>
           <thead>
             <tr>
               <th>道具</th>
-              <th>比對的常規管道</th>
-              <th class="num">常規 $100</th>
-              <th class="num">商鋪 $100</th>
-              <th class="num">划算倍率</th>
-              <th>評價</th>
+              <th>類別</th>
+              <th class="num">銀貝</th>
+              <th class="num">限購</th>
+              <th>永久被動</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>歲月的回聲 Lv.1</td><td>晨曦島建築</td><td class="num">100</td><td class="num">21</td><td>攻擊 +1.0%</td></tr>
+            <tr><td>極地暖屋 Lv.1</td><td>晨曦島建築</td><td class="num">100</td><td class="num">21</td><td>攻擊 +1.0%</td></tr>
+            <tr><td>絨雪夢鄉</td><td>聊天裝扮</td><td class="num">400</td><td class="num">1</td><td>生命 +1.5%</td></tr>
+            <tr><td>嘉年之約頭像框</td><td>頭像框</td><td class="num">60</td><td class="num">1</td><td>防禦 +2.0%</td></tr>
+            <tr><td>歲月留影銘牌</td><td>銘牌</td><td class="num">60</td><td class="num">1</td><td>無加成（純外觀）</td></tr>
+            <tr><td>動態表情：厲害！</td><td>聊天表情</td><td class="num">20</td><td class="num">1</td><td>無，純外觀</td></tr>
+            <tr><td>傳說通用裝飾物零件</td><td>晨曦島裝飾升級材料（熱門）</td><td class="num">70</td><td class="num">每日 1</td><td>外觀類</td></tr>
+            <tr><td>傳說通用裝飾物零件</td><td>晨曦島裝飾升級材料</td><td class="num">70</td><td class="num">80</td><td>外觀類</td></tr>
+            <tr><td>晨曦島裝飾物自選：騰躍</td><td>晨曦島裝飾</td><td class="num">40</td><td class="num">30</td><td>純外觀</td></tr>
+            <tr><td>遷城特效裝扮自選：霜雷</td><td>遷城特效</td><td class="num">400</td><td class="num">2</td><td>三選一，已擁有則轉 20 通用遷城特效碎片</td></tr>
+          </tbody>
+        </table>
+
+        <div class="tip-box">
+          <strong>如果一定要排個優先：</strong>按「每銀貝買到幾 % 永久被動」排——嘉年之約頭像框 60 銀貝 / +2% 防禦 ＝ <strong>每銀貝 0.033% 被動</strong>，是五項中數值最漂亮的，而且限購 1 份就吃滿加成。<br>兩款晨曦島建築（歲月的回聲、極地暖屋）則是<strong>可以重疊升級拉高加成</strong>，收越多可以疊越多，是裝飾收集玩家或想堆攻擊的玩家的長期投資目標。
+        </div>
+
+        <h2>七、整場活動的建議</h2>
+
+        <p>按預算整理一個速查：</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th class="num">預算</th>
+              <th>做什麼</th>
+              <th>拿到什麼</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>火晶（含每日特價）</td><td>客製化奇貨</td>
-              <td class="num">1,344</td><td class="num">1,350<br><span style="color:var(--text-muted); font-size:0.8rem;">（限購封頂）</span></td>
-              <td class="num"><strong style="color:var(--success);">1.55 倍</strong><br><span style="color:var(--text-muted); font-size:0.8rem;">單價</span></td>
-              <td style="color:var(--success);"><strong>划算 ✨</strong><br><span style="font-size:0.85rem;">上期還是 0.5 倍，大翻身</span></td>
+              <td class="num">$0</td>
+              <td>每日任務全做、領免費銀貝禮包</td>
+              <td>125 銀貝 ＝ 12 包 S 級火晶常規，或 3 瓶寶石秘典。買不到通用光影卡。</td>
             </tr>
             <tr>
-              <td>鋼材</td><td>客製化奇貨</td>
-              <td class="num">1,500,000</td><td class="num">2,000,000</td>
-              <td class="num"><strong style="color:var(--success);">1.33 倍</strong></td>
-              <td style="color:var(--success);"><strong>划算</strong><br><span style="font-size:0.85rem;">S7 才有基準，原本列不出來</span></td>
+              <td class="num">$5</td>
+              <td><strong>破曉韻律 Pass</strong> 單買</td>
+              <td>50 銀貝 ＋ 每日任務翻倍（多 75 銀貝）＋ 防 +2% 頭像框 ＋ 1,500 鑽</td>
             </tr>
             <tr>
-              <td>秘銀</td><td>常規禮包</td>
-              <td class="num">20</td><td class="num">25</td>
-              <td class="num"><strong style="color:var(--success);">1.25 倍</strong></td>
-              <td style="color:var(--success);"><strong>划算</strong></td>
+              <td class="num">$20</td>
+              <td><strong>曙光交響 Pass</strong>（必買）</td>
+              <td>250 銀貝 ＋ 200 寶石秘典（光這個就值 $406）＋ 其他 $64，共 $470 價值</td>
             </tr>
             <tr>
-              <td>設計圖紙</td><td>工匠的寶庫</td>
-              <td class="num">1,780</td><td class="num">2,000</td>
-              <td class="num" style="color:var(--success);">1.12 倍</td>
-              <td style="color:var(--success);">微划算</td>
+              <td class="num">$25</td>
+              <td>兩個 Pass 都買 ＋ 五天買 $1 小額</td>
+              <td>~800 銀貝 ＋ Pass 全部 ＝ <strong>S 級全收（火晶 ×75 ＋ 通用光影卡 ×3）</strong></td>
             </tr>
             <tr>
-              <td>拋光液</td><td>工匠的寶庫</td>
-              <td class="num">8,900</td><td class="num">10,000</td>
-              <td class="num" style="color:var(--success);">1.12 倍</td>
-              <td style="color:var(--success);">微划算</td>
+              <td class="num">$50</td>
+              <td>兩 Pass ＋ 五天每天買 $1+$2+$5</td>
+              <td>~1,050 銀貝 + Pass ＝ S 級全收 ＋ 開始買 A 級的小項（神秘徽章/寵物口糧袋/加速）</td>
             </tr>
             <tr>
-              <td>強韌合金</td><td>工匠的寶庫</td>
-              <td class="num">890,000</td><td class="num">1,000,000</td>
-              <td class="num" style="color:var(--success);">1.12 倍</td>
-              <td style="color:var(--success);">微划算</td>
+              <td class="num">$125</td>
+              <td>兩 Pass ＋ 五天每天 $1~$20 禮包都買</td>
+              <td>~3,000 銀貝 ＋ Pass ＝ <strong>S＋A 全收</strong>（約值 $1,200 常規管道）</td>
             </tr>
             <tr>
-              <td>寶石秘典</td><td>常規禮包 A 包</td>
-              <td class="num">47–49</td><td class="num">50</td>
-              <td class="num" style="color:var(--success);">1.02～1.07 倍</td>
-              <td style="color:var(--success);">微划算<br><span style="color:var(--text-muted); font-size:0.8rem;">推估誤差較大，只是勉強過關</span></td>
+              <td class="num">$300+</td>
+              <td>加碼 $50 五天 ＋ $100 幾包</td>
+              <td>S＋A 全收 ＋ B 級 50%（寶石書、英雄裝備幸運寶箱大包等）</td>
             </tr>
             <tr>
-              <td>寶石手冊／寶石圖紙<br><span style="color:var(--text-muted); font-size:0.8rem;">兩者同價，商鋪標價也相同</span></td><td>工匠的寶庫</td>
-              <td class="num">1,920</td><td class="num">1,600</td>
-              <td class="num" style="color:var(--warning);">0.83 倍</td>
-              <td style="color:var(--warning);">偏貴<br><span style="color:var(--text-muted); font-size:0.8rem;">S7 重算後翻盤（原評持平）</span></td>
-            </tr>
-            <tr>
-              <td>專精能源石（含每日特價）</td><td>客製化戰備</td>
-              <td class="num">720</td><td class="num">599</td>
-              <td class="num" style="color:var(--warning);">0.83 倍</td>
-              <td style="color:var(--warning);">偏貴<br><span style="color:var(--text-muted); font-size:0.8rem;">S7 降價後翻盤（原評持平）</span></td>
-            </tr>
-            <tr>
-              <td>英雄裝備幸運寶箱</td><td>客製化戰備</td>
-              <td class="num">720</td><td class="num">560</td>
-              <td class="num" style="color:var(--warning);">0.78 倍</td>
-              <td style="color:var(--warning);">偏貴</td>
-            </tr>
-            <tr>
-              <td>寵物口糧</td><td>萌寵客製化禮包</td>
-              <td class="num">300,000</td><td class="num">150,000</td>
-              <td class="num">1.00 倍</td>
-              <td>單價持平<br><span style="color:var(--warning); font-size:0.85rem;">但限購封頂</span></td>
-            </tr>
-            <tr>
-              <td>寵物突破材料客製化箱子</td><td>萌寵客製化禮包</td>
-              <td class="num">360</td><td class="num">200</td>
-              <td class="num" style="color:var(--danger);">0.56 倍</td>
-              <td style="color:var(--danger);"><strong>很貴</strong></td>
-            </tr>
-            <tr>
-              <td>高級野性印記</td><td>萌寵客製化禮包</td>
-              <td class="num">120</td><td class="num">50</td>
-              <td class="num" style="color:var(--danger);">0.42 倍</td>
-              <td style="color:var(--danger);"><strong>很貴</strong></td>
+              <td class="num">$870+</td>
+              <td>重課：$100 ×25 包填滿 B 級所有限購</td>
+              <td>S＋A＋B 全收 20,560 銀貝，約值 $4,000+ 常規管道</td>
             </tr>
           </tbody>
         </table>
 
-        <p style="font-size:0.9rem;color:var(--text-muted);">※ <strong>關於「限購封頂」那兩列</strong>：火晶和寵物口糧的限購太低，根本花不到 $100 就買完了（火晶整期 1,350 顆約 $65、寵物口糧 150,000 個約 $50）。這兩列的「商鋪 $100」是<strong>買到限購滿為止的總量</strong>，倍率則是用<strong>單價</strong>算的——也就是「你買得到的那些確實比較便宜，但想多買也沒有了」。其他列的限購都超過 $100 買得到的量，兩種算法一致。</p>
-
-        <h4 style="margin-top:1.5rem; color:var(--text-primary);">看完這張表要記住四件事</h4>
-
-        <ul>
-          <li><strong>這期的大驚喜還是火晶</strong>——單價 1.55 倍，而且上一期還是地雷（0.5 倍）。<strong>翻身幅度最大，優先買。</strong>鋼材（1.33 倍）、秘銀（1.25 倍）、設計圖紙／拋光液／強韌合金（1.12 倍）也都真的比較便宜。</li>
-          <li><strong>專精能源石和英雄裝備幸運寶箱從「持平／微貴」變成「偏貴」</strong>（0.83、0.78 倍），因為常規管道的客製化戰備降了 17%。<strong>寶石手冊／圖紙同樣從「持平」變「偏貴」</strong>（0.83 倍）——因為找到了更便宜的管道：<strong>工匠的寶庫</strong>，$5 可選 48 手冊＋48 圖紙，換算每顆只要 $0.0521，比原本當基準的客製化匠心再便宜 19～25%。要補寶石材料，<strong>先去工匠的寶庫買</strong>。</li>
-          <li><strong>寶石秘典還是微划算，但只是勉強過關</strong>（1.02～1.07 倍）。秘典沒有常規管道直接標價，只能從禮包內容回推，<strong>所以這個數字的誤差比其他列都大</strong>。它的翻盤點在每顆 $2.00，而推估值是 $2.03～2.14——擦邊而過。想買可以買，但別把它當成本期的重點好康。</li>
-          <li><strong>寵物突破材料和高級野性印記還是地雷</strong>（0.56 倍和 0.42 倍）。同樣的錢在萌寵客製化禮包能多拿快一倍到一倍半，<strong>這兩樣繼續不要在銀霜商鋪買</strong>。</li>
-        </ul>
-
-        <h3>零課金玩家的 125 顆該怎麼花？</h3>
-
-        <p>125 顆能買的東西其實很有限——對照上表，標價 250 顆和 400 顆的品項連碰都碰不到，50 顆那一排也只買得起兩次。所以重點是<strong>先排除不划算的，再從你目前最缺的資源挑</strong>：</p>
-
-        <ul>
-          <li><strong>一定要排除</strong>：寵物突破材料、高級野性印記（這兩樣比常規管道貴不少），還有 1 銀貝的 5 分鐘加速（效率只有 1 小時加速包的一半）</li>
-          <li><strong>這一期最值得優先搶的是火晶</strong>：常規款 ×20 只要 10 銀貝，整個商鋪的 CP 值王。每日特價的 ×70 也只要 30 銀貝、每天限 1 次。如果你在囤火晶，光把每日特價五次全買就是 150 銀貝、拿到 350 顆火晶——幾乎把預算用光，但換到的量很可觀</li>
-          <li><strong>次順位是鋼材和秘銀</strong>：鋼材 ×20,000 只要 10 銀貝（1.33 倍），秘銀 40 銀貝一個（1.25 倍）。如果不打算衝火晶，可以用這兩樣分散預算。寶石秘典（1.02～1.07 倍）也還是划算的，只是幅度小，排在這兩樣後面。</li>
-          <li><strong>10 銀貝那一排最好分配</strong>：一次 10 顆，125 顆可以買 12 次，能精準補你缺的那一項。神秘徽章、三種 1 小時加速、設計圖紙／拋光液／強韌合金／鋼材都在這一排</li>
-          <li><strong>50 顆的品項要謹慎</strong>：買兩次就花掉 80% 的預算，除非那正好是你卡關的材料</li>
-        </ul>
-
-        <p>至於最後要買什麼，還是得看你自己現在卡在哪——上面那幾條只是幫你把明顯不划算的先刷掉，剩下的就照自己的需求挑吧。</p>
-
-        <h2>懶人包</h2>
-
         <div class="tip-box">
-          <strong>不課金：</strong>每天上線做完每日任務、領走免費銀貝禮包，五天共 125 顆。漏一天就少 20 顆。<br><br>
-          <strong>只想花一點：</strong>連續五天每天買 $1 的普通銀貝禮包1。花 5 美金讓銀貝從 125 顆變 250 顆，是全場效率最高的花法。<br><br>
-          <strong>要課多一點：</strong>禮包<strong>越小越划算</strong>（$1、$2 是 20 顆/美金，$20 以上只剩 10 顆/美金），一律從便宜的往貴的買。霜色祝福 $5 要買就第一天買，而且預算要拆成五天分開花，才吃得到每日儲值的 5 顆。<br><br>
-          <strong>課之前先看晨星積分：</strong>門檻是 50／200／400／1,000／2,000／5,000。買了霜色祝福就有 150 分，只要再花 3 美金就能跨過 200 分那一階。本期各階獎勵看前面「回饋門檻」那段，簡單講：50 分近乎白拿、400 分 CP 值不高、<strong>要衝就衝 5,000 分</strong>（傳說英雄裝備客製化箱子 ×3）。<br><br>
-          <strong>要衝滿 5,000 分：</strong>照這個清單買——$1、$2、$5、$10 各 5 包，$20 買 3 包，$50 買 2 包，$100 買 2 包，加上霜色祝福，<strong>總共 $455 就能到 5,050 分</strong>。順序反過來從大額買起的話要花到 $945，差將近 500 美金。<br><br>
-          <strong>本期最大驚喜：火晶大翻身。</strong>常規款 ×20 只要 10 銀貝、每日特價 ×70／30 銀貝每天 1 次，比常規管道便宜 1.5～3 倍，<strong>有在囤火晶的務必買到限購滿</strong>。<br><br>
-          <strong>其他划算的品項：</strong>鋼材（1.33 倍）、秘銀（1.25 倍）、設計圖紙／拋光液／強韌合金（1.12 倍）、寶石秘典（1.02～1.07 倍，幅度小）。<strong>不要買：</strong>寵物突破材料客製化箱子、高級野性印記、1 銀貝的 5 分鐘加速。<br><br>
-          <strong>⚠️ 2026-10-28 更正：</strong>常規管道的客製化戰備在 S7 降了 17%，所以<strong>專精能源石和英雄裝備幸運寶箱</strong>從「持平／微貴」下修為<strong>偏貴</strong>（0.83、0.78 倍）；<strong>寶石手冊／寶石圖紙</strong>也因為找到更便宜的新管道（工匠的寶庫 $5 檔）而下修為<strong>偏貴</strong>（0.83 倍）。寶石秘典的評價<strong>維持原判（微划算）</strong>——中間一度誤算成「0.39 倍很貴」，那是推導方式出錯造成的，已修正。
+          <strong>最推薦的做法：$25（兩個 Pass ＋ 五天買 $1 小額）</strong>——這是「少量投資拿爆量回報」的甜蜜點。音符做滿吃到金琴 Pass 的 200 寶石秘典就值 $406 USD，加上 S 級火晶全收和通用光影卡 ×3（相當於 $60 相片碎片），整場的 CP 值超過 20 倍。想更多就一路往 $125 / $300 / $870 往上加。
+          <br><br><strong>最聰明的做法：知道自己要收什麼就好</strong>——不同玩家養成重點不同。想刷戰力集中火晶和強韌合金，想抽英雄光環重壓通用光影卡，想推裝備升星拿秘銀和寶石秘典。開「🧮 購物規劃器」勾一勾就會告訴你每天要刷多少錢。
         </div>
 
-        <p style="margin-top:1.5rem; color:var(--text-muted);">活動只有五天，記得每天上線領一下！</p>
-
       </div>
+
       </div><!-- /#tab-guide -->
 
       <div class="tab-panel" id="tab-planner">
         <div class="article-content">
-          <p>勾選要收的道具與數量，自動算出<strong>最省的課金方案</strong>：該買哪幾檔禮包、每天買什麼、順便拿到幾階晨星積分。本工具只試算銀貝需求與禮包組合，不包含收集所需的時間安排——每日限購的禮包每天只能買 1 包，所以要收齊得分五天買。</p>
+          <p>勾選要收的道具與數量、選要不要買兩個 Pass，自動算出<strong>最省的課金方案</strong>：該買哪幾檔禮包、每天買什麼、新年積分進度條能解鎖到哪一階。<strong>傳說 $100 禮包每日限購 5 包</strong>，其他六檔都是每日限購 1 包，所以想湊大量銀貝的話 $100 檔位會是主力。</p>
 
           <h2 class="plan-section-h2">一、選要收的道具</h2>
 
           <div class="plan-preset-row">
-            <button class="plan-preset-btn" data-preset="goodDeals">只選本期好康</button>
+            <button class="plan-preset-btn" data-preset="sOnly">只收 S（3×+，兩火晶＋光影卡）</button>
+            <button class="plan-preset-btn" data-preset="sAndA">S＋A（2×+，11 項）</button>
+            <button class="plan-preset-btn" data-preset="sAndAB">S＋A＋B（1×+，含寶石書、英雄裝備大包）</button>
             <button class="plan-preset-btn" data-preset="allLimit">全部買到上限</button>
             <button class="plan-reset-btn" id="btnReset">清空重選</button>
           </div>
@@ -1147,11 +971,15 @@
 
           <div id="warnings"></div>
 
-          <h2 class="plan-section-h2">二、課金選項</h2>
+          <h2 class="plan-section-h2">二、Pass 選項</h2>
           <div class="plan-options">
             <label>
-              <input type="checkbox" id="forceNoBlessing">
-              不想買霜色祝福 $5（通常建議買，一包多拿 100 顆銀貝）
+              <input type="checkbox" id="buyGoldPass" checked>
+              🥇 購買 <strong style="color:var(--success); margin:0 0.2rem;">曙光交響 Pass（$20）</strong>——必買，給 200 寶石秘典等共 $458 價值
+            </label>
+            <label>
+              <input type="checkbox" id="buySilverPass">
+              🥈 購買 <strong style="color:#a855f7; margin:0 0.2rem;">破曉韻律 Pass（$5）</strong>——每日任務銀貝翻倍、附 +2% 防禦頭像框
             </label>
           </div>
 
@@ -1159,9 +987,9 @@
           <div class="plan-results" id="results"></div>
 
           <p class="plan-footnote">
-            <strong>算法說明：</strong>買小禮包效率最高（$1、$2 是 20 顆/美金），$20 以上只剩 10 顆/美金，所以從便宜的往貴的買。$1-$50 禮包每日限購 1 包、$100 禮包每日限購 3 包。
-            霜色祝福 $5 可讓每日任務獎勵翻倍，等效於 20 顆/美金（跟最便宜的禮包同級），且還會讓非銀貝獎勵也翻倍——所以預設推薦買。
-            每日任務的「儲值禮包」條件只要當天買任何付費禮包就算達成。
+            <strong>算法說明：</strong>這期七檔禮包的 CP 值回到「小額便宜一倍」的結構——$1、$2 最便宜（21.2 顆/$），$20/$50/$100 大額最貴（11.4 顆/$）。本工具採貪婪法：從最便宜的 $1、$2 起逐步往大額加，直到湊夠目標銀貝。每日限購 1 包、要收齊得分五天買。<br>
+            破曉韻律 Pass ($5) 讓每日任務銀貝翻倍（15 → 30 顆／天），五天多拿 75 顆；曙光交響 Pass ($20) 直接給 250 銀貝。<br>
+            <strong>整場上限：</strong>六個小額禮包每檔每天限購 1 包（×5 天共最多 5 包），但<strong>傳說禮包 $100 是每日限購 5 包</strong>（×5 天共 25 包）——五天全課到頂約 <strong>34,000 顆銀貝、$2,940 美金 + Pass $25</strong>。想收齊全部商品（約 21,500 銀貝）在銀貝量級上做得到，主要瓶頸只是你的錢包。
           </p>
         </div>
       </div><!-- /#tab-planner -->
@@ -1199,77 +1027,79 @@
   // ============================================================
   const CONFIG = {
     activityDays: 5,
+    // 禮包：每檔的「直接銀貝」和「附贈銀貝」（含華美箱 21.18 / 至尊箱 105.9 期望值）
     packs: {
-      blessing: { name: '霜色祝福', price: 5 },
       tiers: [
-        { key: 'p1',   name: '普通銀貝禮包 1', price: 1,   silver: 20,   dailyLimit: 1 },
-        { key: 'p2',   name: '普通銀貝禮包 2', price: 2,   silver: 40,   dailyLimit: 1 },
-        { key: 'p5',   name: '普通銀貝禮包 3', price: 5,   silver: 80,   dailyLimit: 1 },
-        { key: 'p10',  name: '良好銀貝禮包',   price: 10,  silver: 120,  dailyLimit: 1 },
-        { key: 'p20',  name: '稀有銀貝禮包',   price: 20,  silver: 200,  dailyLimit: 1 },
-        { key: 'p50',  name: '史詩銀貝禮包',   price: 50,  silver: 500,  dailyLimit: 1 },
-        { key: 'p100', name: '傳說銀貝禮包',   price: 100, silver: 1000, dailyLimit: 3 },
+        { key: 'p1',   name: '普通銀貝禮包 1', price: 1,   directSilver: 0,   bonusSilver: 21.18,   points: 20,   dailyLimit: 1 },
+        { key: 'p2',   name: '普通銀貝禮包 2', price: 2,   directSilver: 0,   bonusSilver: 42.36,   points: 40,   dailyLimit: 1 },
+        { key: 'p5',   name: '普通銀貝禮包 3', price: 5,   directSilver: 40,  bonusSilver: 42.36,   points: 80,   dailyLimit: 1 },
+        { key: 'p10',  name: '良好銀貝禮包',   price: 10,  directSilver: 60,  bonusSilver: 63.54,   points: 120,  dailyLimit: 1 },
+        { key: 'p20',  name: '稀有銀貝禮包',   price: 20,  directSilver: 100, bonusSilver: 127.08,  points: 200,  dailyLimit: 1 },
+        { key: 'p50',  name: '史詩銀貝禮包',   price: 50,  directSilver: 250, bonusSilver: 317.70,  points: 500,  dailyLimit: 1 },
+        { key: 'p100', name: '傳說銀貝禮包',   price: 100, directSilver: 500, bonusSilver: 635.40,  points: 1000, dailyLimit: 5 },
       ],
+      goldPass:   { name: '曙光交響 Pass', price: 20, silverBonus: 250 },
+      silverPass: { name: '破曉韻律 Pass', price: 5,  silverBonus: 50, dailyTaskBonusMult: 2 },
     },
     free: {
-      yingtuSilver: 25,
-      yingtuPoints: 50,
-      dailyFreeSilver: 15,
+      // 每日任務（不課金可拿 15 顆/天，課金多 5 顆）
+      dailyTaskSilverFree: 15,
+      dailyTaskSilverPaid: 5,   // 當天任意儲值才有
+      // 每日免費銀貝禮包
       dailyGiftSilver: 5,
-      dailyPaidSilver: 5,
-      dailyPointsFree: 10,
-      blessingMultiplier: 2,
+      // 新年序曲（活動任務）一次性
+      yearSongOneTime: 25,
     },
+    // 新年積分門檻與獎勵
     points: {
       tiers: [
-        { threshold: 50,   reward: '鑽石 ×3,000' },
-        { threshold: 200,  reward: '傳說通用英雄碎片 ×10' },
-        { threshold: 400,  reward: '領主裝備材料寶箱 ×25' },
-        { threshold: 1000, reward: '傳說英雄裝備客製化箱子 ×1' },
-        { threshold: 2000, reward: '領主寶石材料隨機寶箱 ×50' },
-        { threshold: 5000, reward: '傳說英雄裝備客製化箱子 ×2' },
+        { threshold: 100,    reward: '10 銀貝' },
+        { threshold: 400,    reward: '2 個寶箱（待確認內容）' },
+        { threshold: 1000,   reward: '100 銀貝' },
+        { threshold: 4000,   reward: '5 個金寶箱' },
+        { threshold: 10000,  reward: '1,200 銀貝' },
       ],
     },
     dailyItems: [
-      { id: 'd_firecrystal', name: '火晶 ×70', silver: 30, limit: 5, tag: 'good', note: '本期好康：單價比常規款火晶再略低' },
-      { id: 'd_shard',       name: '傳說通用英雄碎片 ×1', silver: 70, limit: 5, note: '常規管道買不到，難以直接比價' },
-      { id: 'd_energy',      name: '專精能源石 ×75', silver: 120, limit: 5, note: '偏貴（0.87x）：比商鋪常規款略好，但仍貴於客製化戰備' },
+      { id: 'd_firecrystal_hot', name: '火晶 ×70', emoji: '🔥', icon: 'fire-crystal.png', silver: 30, limit: 5, tag: 'good', note: '熱門特價 S 級：3.7× CP 值，這期最划算' },
+      { id: 'd_hero_shard',      name: '傳說通用英雄碎片 ×10', emoji: '🧩', icon: 'mythic-hero-shard.png', silver: 70, limit: 5, note: '熱門特價 B 級：1.4× CP 值（外部參考 $0.46/片）' },
+      { id: 'd_energy_hot',      name: '專精能源石 ×75', emoji: '💠', icon: 'essence-stones.png', silver: 120, limit: 5, note: '熱門特價 B 級：1.8× CP 值' },
     ],
     permanentItems: [
-      { id: 'speed_5min',   name: '5 分鐘通用加速 ×5', silver: 1, limit: 999,
-        tag: 'bad', warnTitle: '別買 5 分鐘加速',
-        warnBody: '效率只有 1 小時加速包的一半（25 分鐘/銀貝 vs 48-54 分鐘/銀貝）。要買加速去買 10 銀貝那三種（通用／研究／訓練）。' },
-      { id: 'blueprint',    name: '設計圖紙 ×20', silver: 10, limit: 100, note: '略划算（1.12x）' },
-      { id: 'polish',       name: '拋光液 ×100', silver: 10, limit: 100, note: '略划算（1.12x）' },
-      { id: 'alloy',        name: '強韌合金 ×10,000', silver: 10, limit: 100, note: '略划算（1.12x）' },
-      { id: 'steel',        name: '鋼材 ×20,000', silver: 10, limit: 200, tag: 'good', note: '划算（1.33x，S7 新基準）' },
-      { id: 'speed_1hu',    name: '1 小時通用加速 ×8', silver: 10, limit: 50, note: '持平' },
-      { id: 'speed_1hr_r',  name: '1 小時研究加速 ×9', silver: 10, limit: 50, note: '持平' },
-      { id: 'speed_1hr_t',  name: '1 小時訓練加速 ×9', silver: 10, limit: 50, note: '持平' },
-      { id: 'medal',        name: '神秘徽章 ×500', silver: 10, limit: 30, note: '持平到 2 倍划算（看採購量）' },
-      { id: 'pet_food',     name: '寵物口糧 ×3,000', silver: 10, limit: 50, note: '單價持平' },
-      { id: 'firecrystal',  name: '火晶 ×20', silver: 10, limit: 50, tag: 'good', note: '🔥 本期大好康（單價 1.55x），上期還是地雷' },
-      { id: 'gem_grimoire', name: '寶石秘典 ×1', silver: 20, limit: 80, tag: 'good', note: '微划算（1.02～1.07x）：勉強過關，推估誤差較大' },
-      { id: 'gem_design',   name: '寶石圖紙 ×32', silver: 20, limit: 80, note: '偏貴（0.83x）：工匠的寶庫 $5 檔更便宜' },
-      { id: 'gem_manual',   name: '寶石手冊 ×32', silver: 20, limit: 80, note: '偏貴（0.83x）：工匠的寶庫 $5 檔更便宜' },
-      { id: 'pet_break',    name: '寵物突破材料客製化箱子 ×4', silver: 20, limit: 50,
-        tag: 'bad', warnTitle: '別在銀霜買寵物突破材料',
-        warnBody: '0.56 倍，去「萌寵客製化禮包」買便宜快一倍。' },
-      { id: 'wild_senior',  name: '高級野性印記 ×1', silver: 20, limit: 50,
-        tag: 'bad', warnTitle: '別在銀霜買高級野性印記',
-        warnBody: '0.42 倍，去「萌寵客製化禮包」買便宜一倍半。' },
-      { id: 'mithril',      name: '秘銀 ×1', silver: 40, limit: 25, tag: 'good', note: '划算（1.25x）' },
-      { id: 'island_decor', name: '晨曦島裝飾自選：飛馳', silver: 40, limit: 30, tag: 'outfit', note: '外觀類，純看個人喜好' },
-      { id: 'hero_lucky',   name: '英雄裝備幸運寶箱 ×28', silver: 50, limit: 100, note: '偏貴（0.78x）' },
-      { id: 'energy_small', name: '專精能源石 ×28', silver: 50, limit: 40, note: '偏貴（0.83x）' },
-      { id: 'decor_parts',  name: '傳說通用裝飾物零件 ×5', silver: 70, limit: 80, tag: 'outfit', note: '外觀類' },
-      { id: 'lightshadow',  name: '通用光影卡 ×1', silver: 120, limit: 3, tag: 'outfit', note: '外觀類' },
-      { id: 'hero_custom',  name: '傳說英雄裝備客製化箱子 ×1', silver: 250, limit: 2, note: '客製化戰備同道具單價 $13～25' },
-      { id: 'migration',    name: '遷城特效裝扮自選：霜雷', silver: 400, limit: 2, tag: 'outfit', note: '外觀類' },
+      { id: 'firecrystal_pack',  name: '火晶 ×20', emoji: '🔥', icon: 'fire-crystal.png', silver: 10, limit: 50, tag: 'good', note: 'S 級：3.2× CP 值' },
+      { id: 'mithril',           name: '秘銀 ×1', emoji: '💎', icon: 'mithril.png', silver: 40, limit: 25, tag: 'good', note: 'A 級：2.7× CP 值' },
+      { id: 'alloy',             name: '強韌合金 ×10,000', emoji: '🥈', icon: 'hardened-alloy.png', silver: 10, limit: 100, tag: 'good', note: 'A 級：2.4× CP 值' },
+      { id: 'polish',            name: '拋光液 ×100', emoji: '🧪', icon: 'polishing-solution.png', silver: 10, limit: 100, tag: 'good', note: 'A 級：2.4× CP 值' },
+      { id: 'gem_grimoire',      name: '寶石秘典 ×1', emoji: '📕', icon: 'charm-secrets.png', silver: 20, limit: 80, tag: 'good', note: 'A 級：2.2× CP 值' },
+      { id: 'medal',             name: '神秘徽章 ×500', emoji: '⭐', icon: 'mystery-badge.png', silver: 10, limit: 30, tag: 'good', note: 'A 級：2.1× CP 值' },
+      { id: 'pet_food',          name: '寵物口糧袋 ×3,000', emoji: '🐾', icon: 'pet-food-bag.png', silver: 10, limit: 50, tag: 'good', note: 'A 級：2.1× CP 值' },
+      { id: 'speed_research',    name: '1 小時研究加速 ×9', emoji: '⚡', icon: 'speedup-research-1h.png', silver: 10, limit: 50, tag: 'good', note: 'A 級：2.0× CP 值' },
+      { id: 'speed_training',    name: '1 小時訓練加速 ×9', emoji: '⚡', icon: 'speedup-training-1h.png', silver: 10, limit: 50, tag: 'good', note: 'A 級：2.0× CP 值' },
+      { id: 'speed_general',     name: '1 小時通用加速 ×8', emoji: '⚡', icon: 'speedup-1h.png', silver: 10, limit: 50, note: 'B 級：1.2～2.2× CP 值（區間）' },
+      { id: 'gem_manual',        name: '寶石手冊 ×32', emoji: '📖', icon: 'charm-guide.png', silver: 20, limit: 80, note: 'B 級：1.8× CP 值' },
+      { id: 'gem_design',        name: '寶石圖紙 ×32', emoji: '📜', icon: 'charm-design.png', silver: 20, limit: 80, note: 'B 級：1.8× CP 值' },
+      { id: 'energy_small',      name: '專精能源石 ×28', emoji: '💠', icon: 'essence-stones.png', silver: 50, limit: 40, note: 'B 級：1.6× CP 值' },
+      { id: 'chief_gear_bulk',   name: '英雄裝備幸運寶箱 ×28', emoji: '📦', icon: 'lucky-hero-gear-chest.png', silver: 50, limit: 100, note: 'B 級：1.65× CP 值（基準 $0.1389 × 28；跟 ×1/400 版爛的是同道具）' },
+      { id: 'hero_custom',       name: '傳說英雄裝備客製化箱子 ×1', emoji: '🎁', icon: 'mythic-hero-gear-chest.png', silver: 250, limit: 2, note: 'B 級：1.1× CP 值（基準下限）' },
+      { id: 'pet_break_x4',      name: '寵物突破材料客製化箱子 ×4', emoji: '🐾', icon: 'pet-breakthrough-chest.png', silver: 20, limit: 50, note: 'B 級：1.18× CP 值（基準 $0.278 × 4）' },
+      { id: 'wild_sigil_adv',    name: '高級野性印記 ×1', emoji: '🔥', icon: 'wild-sigil-advanced.png', silver: 20, limit: 50, note: 'C 級：0.88× CP 值（基準 $0.833／個，俗稱金色寵物洗鍊石）' },
+      { id: 'photo_card',        name: '通用光影卡 ×1', emoji: '✨', icon: 'photo-card.png', silver: 120, limit: 3, tag: 'good', note: 'S 級：3.5× CP 值（隨機未擁有最高品質相片碎片，基準 $20／張）' },
+      // 外觀類
+      { id: 'decor_tower',       name: '歲月的回聲 Lv.1（攻 +1%）', emoji: '🏛️', icon: 'decor-tower.png', silver: 100, limit: 21, tag: 'outfit', note: '晨曦島建築，可重疊升級' },
+      { id: 'decor_penguin',     name: '極地暖屋 Lv.1（攻 +1%）', emoji: '🐧', icon: 'decor-penguin.png', silver: 100, limit: 21, tag: 'outfit', note: '晨曦島建築，可重疊升級' },
+      { id: 'chat_scene',        name: '絨雪夢鄉（生命 +1.5%）', emoji: '💬', icon: 'chat-scene.png', silver: 400, limit: 1, tag: 'outfit', note: '外觀：聊天裝扮，永久被動' },
+      { id: 'avatar_frame_hny',  name: '嘉年之約頭像框（防 +2%）', emoji: '🖼️', icon: 'avatar-frame-hny.png', silver: 60, limit: 1, tag: 'outfit', note: '外觀：頭像框，永久被動（每銀貝被動最高）' },
+      { id: 'nameplate',         name: '歲月留影銘牌', emoji: '🏷️', icon: 'nameplate-2027.png', silver: 60, limit: 1, tag: 'outfit', note: '外觀：銘牌，無加成' },
+      { id: 'emote',             name: '動態表情：厲害！', emoji: '😲', silver: 20, limit: 1, tag: 'outfit', note: '外觀：聊天表情，純外觀' },
+      { id: 'decor_puzzle_perm', name: '傳說通用裝飾物零件 ×5', emoji: '🧩', icon: 'decoration-component.png', silver: 70, limit: 80, tag: 'outfit', note: '外觀：晨曦島傳說裝飾升級材料' },
+      { id: 'island_decor',      name: '晨曦島裝飾物自選：騰躍', emoji: '🏝️', icon: 'island-decor-leap.png', silver: 40, limit: 30, tag: 'outfit', note: '外觀：純外觀' },
+      { id: 'migration_fx',      name: '遷城特效裝扮自選：霜雷', emoji: '⚡', icon: 'migration-fx.png', silver: 400, limit: 2, tag: 'outfit', note: '外觀：遷城特效，三選一（已擁有則轉為 20 通用遷城特效碎片）' },
     ],
   };
 
-  const state = { selections: {}, forceNoBlessing: false };
+  const state = { selections: {}, buyGoldPass: true, buySilverPass: false };
+
+  function totalSilverPerPack(tier) { return tier.directSilver + tier.bonusSilver; }
 
   function findItem(id) {
     return CONFIG.dailyItems.find(x => x.id === id) || CONFIG.permanentItems.find(x => x.id === id);
@@ -1286,11 +1116,15 @@
       const checked = (state.selections[item.id] || 0) > 0;
       const qty = state.selections[item.id] || 0;
       const limitText = `限購 ${item.limit}`;
-      const tagHtml = item.tag ? `<span class="plan-item-tag ${item.tag}">${item.tag === 'good' ? '✨ 好康' : item.tag === 'bad' ? '⚠ 別買' : '外觀'}</span>` : '';
+      const tagHtml = item.tag ? `<span class="plan-item-tag ${item.tag}">${item.tag === 'good' ? '✨ S級' : item.tag === 'bad' ? '⚠ 別買' : '外觀'}</span>` : '';
       const noteHtml = item.note ? `<div class="plan-item-meta">${item.note}</div>` : '';
+      const iconHtml = item.icon
+        ? `<img class="plan-item-icon" src="../images/items/${item.icon}" alt="" onerror="this.outerHTML='<div class=\\'plan-item-icon-placeholder\\'>${item.emoji || '📦'}</div>'">`
+        : `<div class="plan-item-icon-placeholder">${item.emoji || '📦'}</div>`;
       return `
         <div class="plan-item-card ${item.tag || ''} ${checked ? 'checked' : ''}">
           <input type="checkbox" class="plan-item-check" data-id="${item.id}" ${checked ? 'checked' : ''}>
+          ${iconHtml}
           <div class="plan-item-body">
             <div class="plan-item-name">${item.name} <span style="color:var(--text-muted); font-weight:400;">· ${item.silver} 銀貝</span>${tagHtml}</div>
             <div class="plan-item-meta">${limitText}</div>
@@ -1329,8 +1163,11 @@
       else state.selections[id] = v;
       if (wasSelected !== isSelected) renderItems();
       update();
-    } else if (t.id === 'forceNoBlessing') {
-      state.forceNoBlessing = t.checked;
+    } else if (t.id === 'buyGoldPass') {
+      state.buyGoldPass = t.checked;
+      update();
+    } else if (t.id === 'buySilverPass') {
+      state.buySilverPass = t.checked;
       update();
     }
   });
@@ -1345,10 +1182,18 @@
 
   function applyPreset(name) {
     state.selections = {};
-    if (name === 'goodDeals') {
-      [...CONFIG.dailyItems, ...CONFIG.permanentItems]
-        .filter(it => it.tag === 'good')
-        .forEach(it => { state.selections[it.id] = it.limit; });
+    // S（3x+）：兩個火晶、通用光影卡
+    const sIds = ['d_firecrystal_hot', 'firecrystal_pack', 'photo_card'];
+    // A（2x+）：秘銀、合金、拋光、秘典、徽章、口糧袋、研究加速、訓練加速
+    const aIds = ['mithril', 'alloy', 'polish', 'gem_grimoire', 'medal', 'pet_food', 'speed_research', 'speed_training'];
+    // B（1x+）：通用加速、兩個寶石、能源石（常規+熱門）、傳說英雄碎片熱門、領主裝備大包、寵物突破×4、傳說英雄裝備箱
+    const bIds = ['speed_general', 'gem_manual', 'gem_design', 'energy_small', 'd_energy_hot', 'd_hero_shard', 'chief_gear_bulk', 'pet_break_x4', 'hero_custom'];
+    if (name === 'sOnly') {
+      sIds.forEach(id => { const it = findItem(id); if (it) state.selections[id] = it.limit; });
+    } else if (name === 'sAndA') {
+      [...sIds, ...aIds].forEach(id => { const it = findItem(id); if (it) state.selections[id] = it.limit; });
+    } else if (name === 'sAndAB') {
+      [...sIds, ...aIds, ...bIds].forEach(id => { const it = findItem(id); if (it) state.selections[id] = it.limit; });
     } else if (name === 'allLimit') {
       [...CONFIG.dailyItems, ...CONFIG.permanentItems]
         .filter(it => it.tag !== 'bad')
@@ -1357,73 +1202,67 @@
     renderItems(); update();
   }
 
+  // 貪婪求解：從便宜到貴往下加禮包，直到銀貝夠
   function solve(targetSilver) {
-    const zeroCostFree = CONFIG.free.yingtuSilver + (CONFIG.free.dailyFreeSilver + CONFIG.free.dailyGiftSilver) * CONFIG.activityDays;
-    if (targetSilver <= zeroCostFree) {
-      return {
-        cost: 0, silver: zeroCostFree,
-        points: CONFIG.free.yingtuPoints + CONFIG.free.dailyPointsFree * CONFIG.activityDays,
-        packs: { blessing: 0, p1: 0, p2: 0, p5: 0, p10: 0, p20: 0, p50: 0, p100: 0 },
-      };
-    }
-    let best = null;
-    const blessingOptions = state.forceNoBlessing ? [0] : [0, 1];
-    for (const b of blessingOptions) {
-      for (let p1 = 0; p1 <= 5; p1++) {
-        for (let p2 = 0; p2 <= 5; p2++) {
-          for (let p5 = 0; p5 <= 5; p5++) {
-            for (let p10 = 0; p10 <= 5; p10++) {
-              const partialCost = 5*b + p1 + 2*p2 + 5*p5 + 10*p10;
-              if (best && partialCost >= best.cost) continue;
-              for (let p20 = 0; p20 <= 5; p20++) {
-                for (let p50 = 0; p50 <= 5; p50++) {
-                  const subCost = partialCost + 20*p20 + 50*p50;
-                  if (best && subCost >= best.cost) continue;
-                  for (let p100 = 0; p100 <= 15; p100++) {
-                    const totalPackCount = b + p1 + p2 + p5 + p10 + p20 + p50 + p100;
-                    const daysWithPack = Math.min(CONFIG.activityDays, totalPackCount);
-                    const mult = b ? CONFIG.free.blessingMultiplier : 1;
-                    const dailyFree = CONFIG.free.dailyFreeSilver * mult * CONFIG.activityDays;
-                    const dailyGift = CONFIG.free.dailyGiftSilver * CONFIG.activityDays;
-                    const storage = CONFIG.free.dailyPaidSilver * mult * daysWithPack;
-                    const freeSilver = dailyFree + dailyGift + storage + CONFIG.free.yingtuSilver;
-                    const packSilver = 20*p1 + 40*p2 + 80*p5 + 120*p10 + 200*p20 + 500*p50 + 1000*p100;
-                    const silver = freeSilver + packSilver;
-                    if (silver < targetSilver) continue;
-                    const cost = subCost + 100*p100;
-                    if (!best || cost < best.cost || (cost === best.cost && silver < best.silver)) {
-                      const dailyPoints = CONFIG.free.dailyPointsFree * mult * CONFIG.activityDays;
-                      const points = CONFIG.free.yingtuPoints + dailyPoints + packSilver;
-                      best = { cost, silver, points, packs: { blessing: b, p1, p2, p5, p10, p20, p50, p100 } };
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
+    // 先算 pass 給的「固定銀貝」與每日任務翻倍加成
+    const passCost = (state.buyGoldPass ? CONFIG.packs.goldPass.price : 0) + (state.buySilverPass ? CONFIG.packs.silverPass.price : 0);
+    const passSilver = (state.buyGoldPass ? CONFIG.packs.goldPass.silverBonus : 0) + (state.buySilverPass ? CONFIG.packs.silverPass.silverBonus : 0);
+    const dailyMult = state.buySilverPass ? CONFIG.packs.silverPass.dailyTaskBonusMult : 1;
+
+    // 免費銀貝基數：每日任務（15 不課金）＋ 免費禮包 ＋ 新年序曲
+    const freeDailyTask = CONFIG.free.dailyTaskSilverFree * dailyMult * CONFIG.activityDays;
+    const freeDailyGift = CONFIG.free.dailyGiftSilver * CONFIG.activityDays;
+    const freeYearSong = CONFIG.free.yearSongOneTime;
+    const freeSilver = freeDailyTask + freeDailyGift + freeYearSong;
+
+    // 按 CP 值從高到低排禮包（$1、$2 最便宜 21.2 顆/$，大額約 11.4 顆/$）
+    const sortedTiers = [...CONFIG.packs.tiers]
+      .map(t => ({ ...t, perDollar: totalSilverPerPack(t) / t.price }))
+      .sort((a, b) => b.perDollar - a.perDollar || a.price - b.price);
+
+    const packs = {};
+    CONFIG.packs.tiers.forEach(t => packs[t.key] = 0);
+
+    let silver = freeSilver + passSilver;
+    let cost = passCost;
+    let points = 0; // 新年積分，只由禮包給
+    let paidDays = 0; // 有儲值的天數（吃每日任務儲值 5 顆）
+
+    // 先貪婪一輪（small to large with daily limit）
+    for (const tier of sortedTiers) {
+      const maxBuy = tier.dailyLimit * CONFIG.activityDays;
+      while (packs[tier.key] < maxBuy && silver < targetSilver) {
+        packs[tier.key]++;
+        silver += totalSilverPerPack(tier);
+        cost += tier.price;
+        points += tier.points;
       }
+      if (silver >= targetSilver) break;
     }
-    return best;
+
+    // 補一下儲值天數獎勵
+    const totalPackCount = Object.values(packs).reduce((a, b) => a + b, 0);
+    paidDays = Math.min(CONFIG.activityDays, totalPackCount);
+    const paidSilverBonus = CONFIG.free.dailyTaskSilverPaid * dailyMult * paidDays;
+    silver += paidSilverBonus;
+
+    return { cost, silver, points, packs, paidDays, freeSilver: freeSilver + passSilver + paidSilverBonus, paidSilverBonus };
   }
 
   function schedulePacks(packs) {
     const days = Array.from({length: CONFIG.activityDays}, () => []);
-    if (packs.blessing) days[0].push({ name: '霜色祝福', price: 5 });
+    if (state.buyGoldPass) days[0].push({ name: '曙光交響 Pass', price: 20, pass: true });
+    if (state.buySilverPass) days[0].push({ name: '破曉韻律 Pass', price: 5, pass: true });
+    // 依每檔的 dailyLimit 平均分配到每一天
     for (const tier of CONFIG.packs.tiers) {
-      if (tier.key === 'p100') continue;
-      const qty = packs[tier.key] || 0;
-      for (let i = 0; i < qty; i++) days[i].push({ name: tier.name, price: tier.price });
-    }
-    const p100 = packs.p100 || 0;
-    const p100Tier = CONFIG.packs.tiers.find(t => t.key === 'p100');
-    let remaining = p100, dayIdx = 0;
-    while (remaining > 0) {
-      const takeToday = Math.min(remaining, p100Tier.dailyLimit);
-      for (let i = 0; i < takeToday; i++) days[dayIdx].push({ name: p100Tier.name, price: p100Tier.price });
-      remaining -= takeToday;
-      dayIdx = (dayIdx + 1) % CONFIG.activityDays;
-      if (dayIdx === 0 && remaining > 0) break;
+      let remaining = packs[tier.key] || 0;
+      for (let day = 0; day < CONFIG.activityDays && remaining > 0; day++) {
+        const take = Math.min(tier.dailyLimit, remaining);
+        for (let n = 0; n < take; n++) {
+          days[day].push({ name: tier.name, price: tier.price });
+        }
+        remaining -= take;
+      }
     }
     return days;
   }
@@ -1448,13 +1287,13 @@
   function updateResults() {
     const container = document.getElementById('results');
     const targetSilver = computeTargetSilver();
-    if (targetSilver === 0) {
-      container.innerHTML = `<div class="plan-result-sub">勾選你要收的道具，這裡會算出最省買法。</div>`;
+    if (targetSilver === 0 && !state.buyGoldPass && !state.buySilverPass) {
+      container.innerHTML = `<div class="plan-result-sub">勾選你要收的道具、或下方 Pass 選項，這裡會算出最省買法。</div>`;
       return;
     }
     const sol = solve(targetSilver);
-    if (!sol) {
-      container.innerHTML = `<div class="plan-infeasible">就算把所有禮包都買到頂也湊不到這麼多銀貝（本期上限約 20,050 顆）。請減少要收的數量。</div>`;
+    if (sol.silver < targetSilver) {
+      container.innerHTML = `<div class="plan-infeasible">就算把所有禮包都買到頂也湊不到這麼多銀貝（本期上限約 34,000 顆，主要靠傳說禮包 $100 每日限購 5 包 × 5 天）。請減少要收的數量。</div>`;
       return;
     }
     const leftover = sol.silver - targetSilver;
@@ -1466,26 +1305,29 @@
     container.innerHTML = `
       ${renderSelectedList()}
       <div class="plan-result-headline">總花費：$${sol.cost}<span style="font-size:1rem; color:var(--text-muted); margin-left:0.5rem;">（約 NT$ ${estimateTWD(sol.cost)}）</span></div>
-      <div class="plan-result-sub">需 ${targetSilver.toLocaleString()} 顆銀貝，實際可取得 ${sol.silver.toLocaleString()} 顆，剩餘 ${leftover.toLocaleString()} 顆</div>
+      <div class="plan-result-sub">需 ${Math.round(targetSilver).toLocaleString()} 顆銀貝，實際可取得 ${Math.round(sol.silver).toLocaleString()} 顆，剩餘 ${Math.round(leftover).toLocaleString()} 顆</div>
       ${hasDaily ? `<div style="margin-top:0.5rem; padding:0.5rem 0.75rem; background:rgba(217,119,6,0.07); border-left:3px solid var(--warning); border-radius:0 4px 4px 0; font-size:0.85rem; color:var(--text-secondary);">⏰ 清單含每日特價，記得<strong>每天都要上線買</strong>（每樣每日限購 1 次），漏一天就少一次機會。</div>` : ''}
       <div class="plan-summary-grid">
         <div class="plan-summary-card"><div class="label">總花費</div><div class="value">$${sol.cost}</div></div>
-        <div class="plan-summary-card"><div class="label">取得銀貝</div><div class="value">${sol.silver.toLocaleString()}<span class="unit">顆</span></div></div>
-        <div class="plan-summary-card"><div class="label">剩餘銀貝</div><div class="value">${leftover.toLocaleString()}<span class="unit">顆</span></div></div>
-        <div class="plan-summary-card"><div class="label">晨星積分</div><div class="value">${sol.points.toLocaleString()}<span class="unit">分</span></div></div>
+        <div class="plan-summary-card"><div class="label">取得銀貝</div><div class="value">${Math.round(sol.silver).toLocaleString()}<span class="unit">顆</span></div></div>
+        <div class="plan-summary-card"><div class="label">剩餘銀貝</div><div class="value">${Math.round(leftover).toLocaleString()}<span class="unit">顆</span></div></div>
+        <div class="plan-summary-card"><div class="label">新年積分</div><div class="value">${sol.points.toLocaleString()}<span class="unit">分</span></div></div>
       </div>
       <h3 style="margin-top:1.25rem; font-size:1rem; color:var(--accent);">禮包清單</h3>
       ${renderPackTable(sol)}
       <h3 style="margin-top:1.25rem; font-size:1rem; color:var(--accent);">每日買法</h3>
       ${renderDailyPlan(sol.packs)}
       ${renderPointsStrip(sol.points)}
-      ${highestTier ? `<div style="margin-top:0.75rem; padding:0.75rem 1rem; background:rgba(22,163,74,0.08); border-left:4px solid var(--success); border-radius:0 6px 6px 0; font-size:0.9rem;"><strong style="color:var(--success);">晨星積分跨過 ${highestTier.threshold} 分</strong>：拿到「${highestTier.reward}」${nextTier ? `（距離 ${nextTier.threshold} 分還差 ${nextTier.threshold - sol.points} 分）` : ''}</div>` : ''}
+      ${highestTier ? `<div style="margin-top:0.75rem; padding:0.75rem 1rem; background:rgba(22,163,74,0.08); border-left:4px solid var(--success); border-radius:0 6px 6px 0; font-size:0.9rem;"><strong style="color:var(--success);">新年積分跨過 ${highestTier.threshold} 分</strong>：拿到「${highestTier.reward}」${nextTier ? `（距離 ${nextTier.threshold} 分還差 ${nextTier.threshold - sol.points} 分）` : ''}</div>` : ''}
     `;
   }
 
   function renderSelectedList() {
     const entries = Object.entries(state.selections);
-    if (entries.length === 0) return '';
+    const passLines = [];
+    if (state.buyGoldPass) passLines.push(`<li>🥇 曙光交響 Pass <span style="color:var(--text-muted);">（給 250 銀貝＋其他獎勵）</span></li>`);
+    if (state.buySilverPass) passLines.push(`<li>🥈 破曉韻律 Pass <span style="color:var(--text-muted);">（給 50 銀貝＋每日任務銀貝翻倍）</span></li>`);
+    if (entries.length === 0 && passLines.length === 0) return '';
     const rows = entries.map(([id, qty]) => {
       const item = findItem(id);
       if (!item) return '';
@@ -1493,18 +1335,24 @@
       const perDay = isDaily ? '（每天 1 次 × ' + qty + ' 天）' : '';
       return `<li>${item.name} ×${qty} ${perDay} <span style="color:var(--text-muted);">= ${(item.silver * qty).toLocaleString()} 銀貝</span></li>`;
     });
-    return `<div style="margin-bottom:1rem; padding:0.75rem 1rem; background:var(--bg-secondary); border-radius:6px;"><div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.4rem;">你要收：</div><ul style="margin:0; padding-left:1.2rem; font-size:0.9rem; color:var(--text-primary); line-height:1.7;">${rows.join('')}</ul></div>`;
+    return `<div style="margin-bottom:1rem; padding:0.75rem 1rem; background:var(--bg-secondary); border-radius:6px;"><div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.4rem;">你要收：</div><ul style="margin:0; padding-left:1.2rem; font-size:0.9rem; color:var(--text-primary); line-height:1.7;">${passLines.join('')}${rows.join('')}</ul></div>`;
   }
 
   function renderPackTable(sol) {
     const rows = [];
-    if (sol.packs.blessing) {
-      rows.push(`<tr class="blessing-row"><td>霜色祝福</td><td class="num">$5</td><td class="num">1</td><td class="num">$5</td><td style="font-size:0.85rem; color:var(--text-muted);">每日任務獎勵翻倍</td></tr>`);
+    if (state.buyGoldPass) {
+      const gp = CONFIG.packs.goldPass;
+      rows.push(`<tr class="pass-row"><td>🥇 ${gp.name}</td><td class="num">$${gp.price}</td><td class="num">1</td><td class="num">$${gp.price}</td><td style="font-size:0.85rem; color:var(--text-muted);">金琴條全獎勵（寶石秘典 200 等 $458 價值）</td></tr>`);
+    }
+    if (state.buySilverPass) {
+      const sp = CONFIG.packs.silverPass;
+      rows.push(`<tr class="pass-row"><td>🥈 ${sp.name}</td><td class="num">$${sp.price}</td><td class="num">1</td><td class="num">$${sp.price}</td><td style="font-size:0.85rem; color:var(--text-muted);">每日任務銀貝翻倍 ＋ +2% 防禦頭像框</td></tr>`);
     }
     for (const tier of CONFIG.packs.tiers) {
       const qty = sol.packs[tier.key];
       if (!qty) continue;
-      rows.push(`<tr><td>${tier.name}（+${tier.silver}）</td><td class="num">$${tier.price}</td><td class="num">${qty}</td><td class="num">$${tier.price * qty}</td><td style="font-size:0.85rem; color:var(--text-muted);">+${tier.silver * qty} 銀貝</td></tr>`);
+      const totalSilver = totalSilverPerPack(tier);
+      rows.push(`<tr><td>${tier.name}</td><td class="num">$${tier.price}</td><td class="num">${qty}</td><td class="num">$${tier.price * qty}</td><td style="font-size:0.85rem; color:var(--text-muted);">+${Math.round(totalSilver * qty)} 銀貝</td></tr>`);
     }
     rows.push(`<tr class="total-row"><td colspan="3">合計</td><td class="num">$${sol.cost}</td><td></td></tr>`);
     return `<table class="plan-pack-table"><thead><tr><th style="text-align:left;">禮包</th><th class="num">單價</th><th class="num">買幾包</th><th class="num">小計</th><th style="text-align:left;">備註</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
@@ -1520,7 +1368,7 @@
   }
 
   function renderPointsStrip(points) {
-    return `<div class="plan-points-strip"><span class="star">★ 晨星積分 ${points.toLocaleString()} 分</span>${CONFIG.points.tiers.map(t => { const hit = points >= t.threshold; return `<span class="tier ${hit ? 'hit' : 'miss'}" title="${t.reward}">${t.threshold}</span>`; }).join('')}</div>`;
+    return `<div class="plan-points-strip"><span class="star">★ 新年積分 ${points.toLocaleString()} 分</span>${CONFIG.points.tiers.map(t => { const hit = points >= t.threshold; return `<span class="tier ${hit ? 'hit' : 'miss'}" title="${t.reward}">${t.threshold}</span>`; }).join('')}</div>`;
   }
 
   function computeTargetSilver() {
@@ -1533,6 +1381,7 @@
   }
 
   function estimateTWD(usd) {
+    // 台幣禮包檔位對照（寒霜之星付款管道）
     const points = [[0,0],[1,33],[2,70],[5,170],[10,330],[20,670],[50,1690],[100,3290]];
     if (usd <= 0) return 0;
     if (usd >= 100) return Math.round(usd * 32.9);
